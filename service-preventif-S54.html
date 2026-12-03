@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Préventif S54 — Parc Véhicules</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#fff; --txt:#1e2a38; --muted:#6b7a8d;
+    --acc:#1a6fb5; --acc2:#0e4f80; --ok:#1e9e5a; --warn:#e8a13a; --bad:#d64545;
+    --border:#dde4ec; --radius:12px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg) url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1400 520%22%3E%0A%3Cg fill=%22%231e2a38%22 fill-opacity=%220.13%22%3E%0A%3C%21-- sol --%3E%0A%3Crect x=%220%22 y=%22470%22 width=%221400%22 height=%226%22 rx=%223%22/%3E%0A%3C%21-- PELLE SUR CHENILLES --%3E%0A%3Crect x=%2290%22 y=%22410%22 width=%22330%22 height=%2258%22 rx=%2229%22/%3E%0A%3Ccircle cx=%22125%22 cy=%22439%22 r=%2217%22/%3E%3Ccircle cx=%22180%22 cy=%22439%22 r=%2217%22/%3E%3Ccircle cx=%22240%22 cy=%22439%22 r=%2217%22/%3E%3Ccircle cx=%22300%22 cy=%22439%22 r=%2217%22/%3E%3Ccircle cx=%22360%22 cy=%22439%22 r=%2217%22/%3E%0A%3Crect x=%22200%22 y=%22300%22 width=%22150%22 height=%22112%22 rx=%2210%22/%3E%0A%3Cpath d=%22M262 300 L262 250 Q262 242 270 242 L342 242 Q350 242 350 250 L350 300 Z%22 fill-opacity=%220.04%22/%3E%0A%3Cpath d=%22M330 320 L470 200 L492 226 L356 348 Z%22/%3E%0A%3Cpath d=%22M470 200 L540 300 L514 320 L448 226 Z%22/%3E%0A%3Cpath d=%22M520 296 Q560 296 566 330 L570 388 Q570 400 556 400 L520 400 Q508 400 508 388 L512 330 Q514 300 520 296 Z%22/%3E%0A%3C%21-- CHARGEUR SUR ROUES --%3E%0A%3Ccircle cx=%22620%22 cy=%22438%22 r=%2234%22/%3E%3Ccircle cx=%22620%22 cy=%22438%22 r=%2214%22 fill-opacity=%220.20%22/%3E%0A%3Ccircle cx=%22700%22 cy=%22438%22 r=%2234%22/%3E%3Ccircle cx=%22700%22 cy=%22438%22 r=%2214%22 fill-opacity=%220.20%22/%3E%0A%3Ccircle cx=%22850%22 cy=%22438%22 r=%2234%22/%3E%3Ccircle cx=%22850%22 cy=%22438%22 r=%2214%22 fill-opacity=%220.20%22/%3E%0A%3Ccircle cx=%22930%22 cy=%22438%22 r=%2234%22/%3E%3Ccircle cx=%22930%22 cy=%22438%22 r=%2214%22 fill-opacity=%220.20%22/%3E%0A%3Crect x=%22585%22 y=%22310%22 width=%22380%22 height=%2296%22 rx=%2212%22/%3E%0A%3Cpath d=%22M700 310 L700 240 Q700 232 708 232 L780 232 Q788 232 788 240 L788 310 Z%22 fill-opacity=%220.04%22/%3E%0A%3Cpath d=%22M600 370 L500 310 L516 286 L620 348 Z%22/%3E%0A%3Cpath d=%22M460 300 Q450 296 446 306 L442 400 Q442 414 456 414 L540 414 Q552 414 550 400 L548 320 Q548 306 538 306 Z%22/%3E%0A%3C%21-- GRUE MOBILE --%3E%0A%3Ccircle cx=%221080%22 cy=%22442%22 r=%2230%22/%3E%3Ccircle cx=%221080%22 cy=%22442%22 r=%2212%22 fill-opacity=%220.20%22/%3E%0A%3Ccircle cx=%221165%22 cy=%22442%22 r=%2230%22/%3E%3Ccircle cx=%221165%22 cy=%22442%22 r=%2212%22 fill-opacity=%220.20%22/%3E%0A%3Ccircle cx=%221250%22 cy=%22442%22 r=%2230%22/%3E%3Ccircle cx=%221250%22 cy=%22442%22 r=%2212%22 fill-opacity=%220.20%22/%3E%0A%3Ccircle cx=%221335%22 cy=%22442%22 r=%2230%22/%3E%3Ccircle cx=%221335%22 cy=%22442%22 r=%2212%22 fill-opacity=%220.20%22/%3E%0A%3Crect x=%221030%22 y=%22392%22 width=%22360%22 height=%2244%22 rx=%2210%22/%3E%0A%3Crect x=%22946%22 y=%22392%22 width=%2240%22 height=%2260%22 rx=%226%22/%3E%0A%3Crect x=%221428%22 y=%22392%22 width=%2210%22 height=%2260%22 rx=%225%22/%3E%0A%3Crect x=%221040%22 y=%22300%22 width=%22120%22 height=%2294%22 rx=%2210%22/%3E%0A%3Cpath d=%22M1060 318 L1084 318 L1084 292 Z%22/%3E%0A%3Cpath d=%22M1150 330 L1432 116 L1448 138 L1172 350 Z%22/%3E%0A%3Cpath d=%22M1180 336 L1400 176%22 stroke=%22%231e2a38%22 stroke-opacity=%220.13%22 stroke-width=%226%22/%3E%0A%3Cline x1=%221436%22 y1=%22124%22 x2=%221420%22 y2=%22240%22 stroke=%22%231e2a38%22 stroke-opacity=%220.13%22 stroke-width=%225%22/%3E%0A%3Crect x=%221408%22 y=%22240%22 width=%2230%22 height=%2222%22 rx=%225%22/%3E%0A%3C/g%3E%0A%3C/svg%3E") no-repeat center bottom / min(1250px,100%) auto fixed; color:var(--txt); min-height:100vh;}
+  header{background:linear-gradient(120deg,var(--acc2),var(--acc)); color:#fff; padding:18px 28px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+  header h1{font-size:1.25rem; font-weight:600;}
+  header .sub{font-size:.8rem; opacity:.85;}
+  header .actions{margin-left:auto; display:flex; gap:8px; flex-wrap:wrap;}
+  nav.tabs{display:flex; background:var(--card); border-bottom:1px solid var(--border); padding:0 16px; overflow-x:auto;}
+  nav.tabs button{background:none; border:none; padding:14px 18px; font-size:.95rem; cursor:pointer; color:var(--muted); border-bottom:3px solid transparent; white-space:nowrap; font-weight:600;}
+  nav.tabs button.active{color:var(--acc); border-bottom-color:var(--acc);}
+  .tab-banner{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#ffffff,#eef3fa);border:1px solid var(--border);border-radius:14px;padding:8px 20px;margin-bottom:16px;}
+  .tab-banner .tb-title{font-size:1.1rem;font-weight:700;}
+  .tab-banner .tb-art{margin-left:auto;}
+  .tab-banner .tb-art svg{height:92px;width:auto;display:block;}
+  @media print{.tab-banner{display:none!important;}}
+  .subtabs{display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;}
+  .subtabs button{background:var(--card); border:1px solid var(--border); border-radius:99px; padding:9px 18px; font-size:.88rem; font-weight:600; cursor:pointer; color:var(--muted);}
+  .subtabs button.active{background:var(--acc); border-color:var(--acc); color:#fff;}
+  main{max-width:1200px; margin:0 auto; padding:20px 16px 60px;}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-bottom:20px;}
+  .stat{background:var(--card); border-radius:var(--radius); padding:16px 18px; box-shadow:0 1px 4px rgba(20,40,60,.06); border-left:5px solid var(--acc);}
+  .stat .num{font-size:1.9rem; font-weight:700;}
+  .stat .lbl{font-size:.82rem; color:var(--muted); margin-top:2px;}
+  .stat.bad{border-left-color:var(--bad);} .stat.bad .num{color:var(--bad);}
+  .stat.warn{border-left-color:var(--warn);} .stat.warn .num{color:var(--warn);}
+  .stat.ok{border-left-color:var(--ok);} .stat.ok .num{color:var(--ok);}
+  .card{background:var(--card); border-radius:var(--radius); box-shadow:0 1px 4px rgba(20,40,60,.06); padding:18px; margin-bottom:18px;}
+  .card h2{font-size:1.05rem; margin-bottom:12px; display:flex; align-items:center; gap:8px;}
+  .card h2 .count{background:var(--acc); color:#fff; font-size:.75rem; padding:2px 9px; border-radius:99px;}
+  table{width:100%; border-collapse:collapse; font-size:.88rem;}
+  th{background:#eef2f7; text-align:left; padding:9px 10px; font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted);}
+  td{padding:9px 10px; border-top:1px solid var(--border); vertical-align:middle;}
+  tr:hover td{background:#f8fafc;}
+  .badge{display:inline-block; padding:3px 10px; border-radius:99px; font-size:.75rem; font-weight:600;}
+  .b-ok{background:#e2f5ec; color:var(--ok);} .b-warn{background:#fdf2dd; color:#a06a10;}
+  .b-bad{background:#fce5e5; color:var(--bad);} .b-info{background:#e3effa; color:var(--acc);}
+  .b-orange{background:#ffe3c9; color:#c2570f;}
+  .btn{border:none; border-radius:8px; padding:9px 16px; font-size:.88rem; cursor:pointer; font-weight:600; display:inline-flex; align-items:center; gap:6px;}
+  .btn-p{background:var(--acc); color:#fff;} .btn-p:hover{background:var(--acc2);}
+  .btn-s{background:#eef2f7; color:var(--txt);} .btn-s:hover{background:#e2e8f0;}
+  .btn-d{background:#fce5e5; color:var(--bad);} .btn-d:hover{background:#f8d0d0;}
+  .btn-sm{padding:5px 10px; font-size:.78rem;}
+  form .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px;}
+  label{display:block; font-size:.78rem; font-weight:600; color:var(--muted); margin-bottom:4px;}
+  input,select,textarea{width:100%; padding:9px 10px; border:1px solid var(--border); border-radius:8px; font-size:.9rem; font-family:inherit; background:#fff;}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--acc); border-color:var(--acc);}
+  .empty{text-align:center; color:var(--muted); padding:30px 10px; font-size:.9rem;}
+  .row-actions{display:flex; gap:6px; flex-wrap:wrap;}
+  .chk{width:20px; height:20px; accent-color:var(--ok); cursor:pointer;}
+  .muted{color:var(--muted); font-size:.8rem;}
+  .alert-item{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:8px; margin-bottom:8px; font-size:.88rem;}
+  .alert-bad{background:#fce5e5;} .alert-warn{background:#fdf2dd;} .alert-info{background:#e3effa;}
+  .progress{height:8px; background:#eef2f7; border-radius:99px; overflow:hidden; min-width:90px;}
+  .progress i{display:block; height:100%; background:var(--ok);}
+  .progress i.warn{background:var(--warn);} .progress i.bad{background:var(--bad);}
+  .filters{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; align-items:flex-end;}
+  .filters>div{min-width:160px;}
+  #netBadge{position:fixed; bottom:14px; left:14px; padding:6px 12px; border-radius:99px; font-size:.75rem; font-weight:600; z-index:90;}
+  .net-remote{background:#e2f5ec; color:var(--ok);} .net-local{background:#eef2f7; color:var(--muted);}
+  @media print{
+    header .actions,nav.tabs,.btn,.row-actions,.no-print,#netBadge{display:none!important;}
+    body{background:#fff;} .card{box-shadow:none; border:1px solid #ccc; page-break-inside:avoid;}
+    body>*{display:none!important;} #printArea{display:block!important;}
+    #printArea .specimen{border:2px solid #333;}
+  }
+  dialog{border:none; border-radius:14px; padding:0; width:min(720px,95vw); box-shadow:0 20px 60px rgba(0,0,0,.25);}
+  dialog::backdrop{background:rgba(10,25,40,.5);}
+  .dlg-head{background:linear-gradient(120deg,var(--acc2),var(--acc)); color:#fff; padding:16px 22px; font-weight:600; font-size:1.05rem; display:flex; justify-content:space-between; align-items:center;}
+  .dlg-head button{background:rgba(255,255,255,.15); color:#fff; border:none; border-radius:8px; width:30px; height:30px; cursor:pointer; font-size:1rem;}
+  .dlg-body{padding:20px 22px; max-height:70vh; overflow:auto;}
+  .dlg-foot{padding:14px 22px; border-top:1px solid var(--border); display:flex; justify-content:flex-end; gap:10px;}
+  .veh-mini{display:flex; gap:10px; align-items:center;}
+  .veh-icon{width:38px; height:38px; border-radius:10px; background:#e3effa; color:var(--acc); display:flex; align-items:center; justify-content:center; font-size:1.15rem; flex-shrink:0;}
+  .toast{position:fixed; bottom:24px; right:24px; background:var(--txt); color:#fff; padding:12px 20px; border-radius:10px; font-size:.88rem; box-shadow:0 8px 30px rgba(0,0,0,.3); opacity:0; transform:translateY(15px); transition:.3s; z-index:99; pointer-events:none;}
+  .toast.show{opacity:1; transform:none;}
+
+/* ---- Menu en carreaux (thème maintenance) ---- */
+  .menu-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin-bottom:20px;}
+  .mtile{background:var(--card);border-radius:14px;box-shadow:0 2px 8px rgba(20,40,60,.08);padding:18px 12px 14px;text-align:center;cursor:pointer;border:2px solid transparent;transition:transform .15s,border-color .15s,box-shadow .15s;position:relative;}
+  .mtile:hover{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 8px 18px rgba(20,40,60,.14);}
+  .mtile .mi{width:56px;height:56px;margin:0 auto 10px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;background:linear-gradient(135deg,#e3effa,#cfe0f4);}
+  .mtile b{display:block;font-size:.95rem;}
+  .mtile small{display:block;color:var(--muted);font-size:.75rem;margin-top:3px;}
+  .mtile .mcnt{position:absolute;top:10px;right:10px;background:var(--bad);color:#fff;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:99px;display:none;}
+  .mtile.t-green .mi{background:linear-gradient(135deg,#e2f5ec,#c8ecda);}
+  .mtile.t-orange .mi{background:linear-gradient(135deg,#fdf2dd,#fbe0bd);}
+  .mtile.t-red .mi{background:linear-gradient(135deg,#fce5e5,#f8cfcf);}
+  .mtile.t-purple .mi{background:linear-gradient(135deg,#efe6fb,#e0cff7);}
+
+/* ---- Spécimen Demande de service (style formulaire papier) ---- */
+.specimen{background:#fff;border:2px solid #333;border-radius:4px;padding:16px 20px;color:#111;font-family:'Times New Roman',serif;font-size:.98rem;}
+.specimen input,.specimen select,.specimen textarea{border:none;border-bottom:1px dotted #888;border-radius:0;background:transparent;font-family:inherit;font-size:.95rem;color:#111;padding:2px 4px;}
+.specimen select{border-bottom:1px solid #888;}
+.specimen input:focus,.specimen select:focus,.specimen textarea:focus{outline:1px dashed var(--acc);}
+.spec-head{display:flex;align-items:center;gap:14px;border-bottom:2px solid #333;padding-bottom:10px;margin-bottom:4px;}
+.spec-head img{height:52px;}
+.spec-title{font-weight:bold;letter-spacing:.14em;font-size:1.3rem;margin:0 auto;text-align:center;flex:1;}
+.spec-num{font-size:1.05rem;white-space:nowrap;}
+.spec-row{display:flex;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid #aaa;flex-wrap:wrap;}
+.spec-row b{color:#111;}
+.spec-nature{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:10px 0;border-bottom:1px solid #aaa;}
+.spec-nature label{display:flex;align-items:center;gap:6px;font-size:.92rem;color:#111;margin:0;font-weight:normal;}
+.spec-nature input{width:16px!important;height:16px!important;accent-color:#333;}
+.spec-objet{position:relative;border:1px solid #888;margin:12px 0;background:repeating-linear-gradient(to bottom,transparent 0 25px,#c9c9c9 25px 26px);overflow:hidden;}
+.spec-objet textarea{width:100%;min-height:158px;resize:vertical;line-height:26px;background:transparent;position:relative;z-index:1;display:block;}
+.spec-mark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.2rem;letter-spacing:.25em;color:rgba(120,120,120,.30);pointer-events:none;transform:rotate(-3deg);z-index:0;}
+/* ---- Fiche d'entretien préventif (style formulaire papier) ---- */
+.ftable{width:100%;border-collapse:collapse;font-size:.85rem;margin:8px 0;}
+.ftable th{background:#fff;color:#111;border:1px solid #333;padding:4px 6px;font-size:.8rem;text-transform:none;letter-spacing:0;}
+.ftable td{border:1px solid #333;padding:3px 5px;color:#111;vertical-align:top;}
+.ftable input,.ftable select,.ftable textarea{border:none;border-bottom:1px dotted #888;border-radius:0;background:transparent;font-family:inherit;font-size:.88rem;color:#111;padding:2px 3px;}
+.ftable input:focus,.ftable select:focus,.ftable textarea:focus{outline:1px dashed var(--acc);}
+.fiche-foot{display:flex;justify-content:space-between;font-size:.8rem;color:#333;margin-top:6px;}
+</style>
+</head>
+<body>
+
+<header>
+  <img id="hdrLogo" alt="Logo société" hidden style="height:46px; max-width:160px; object-fit:contain; background:#fff; border-radius:8px; padding:3px;">
+  <div style="font-size:1.8rem" id="hdrIcon">🚚</div>
+  <div id="hdrClock" style="font-size:.95rem; line-height:1.4; white-space:nowrap; opacity:.95;"></div>
+  <div>
+    <h1>Service Préventif S54</h1>
+    <div class="sub">Parc véhicules — contrôles hebdomadaires &amp; gammes mensuelles <span id="hdrCompany" hidden style="font-weight:600"></span></div>
+  </div>
+  <div class="actions no-print">
+    <span id="hdrUser" hidden style="align-self:center; background:rgba(255,255,255,.18); padding:7px 14px; border-radius:99px; font-size:.8rem; font-weight:600;"></span>
+    <button class="btn btn-s" onclick="exportData()">⬇ Exporter</button>
+    <button class="btn btn-s" onclick="document.getElementById('importFile').click()">⬆ Importer</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(this)">
+    <button class="btn btn-s" onclick="window.print()">🖨 Imprimer</button>
+  </div>
+</header>
+
+<nav class="tabs no-print">
+  <button class="active" data-tab="dashboard" onclick="showTab('dashboard')">📊 Tableau de bord</button>
+  <button data-tab="vehicles" onclick="showTab('vehicles')">🚙 Machines</button>
+  <button data-tab="daily" onclick="showTab('daily')">📅 Pointage hebdomadaire</button>
+  <button data-tab="prevplan" onclick="showTab('prevplan')">🗓️ Planning entretien préventif</button>
+  <button data-tab="prevexec" onclick="showTab('prevexec')">🔧 Exécution entretien préventif</button>
+  <button data-tab="fiche" onclick="showTab('fiche')">📋 Fiche entretien préventif</button>
+  <button data-tab="requests" onclick="showTab('requests')">📨 Demandes de service</button>
+  <button data-tab="history" onclick="showTab('history')">📜 Historique</button>
+  <button data-tab="synth" onclick="showTab('synth')">🗓️ Synthèse mensuelle</button>
+  <button data-tab="settings" onclick="showTab('settings')">⚙️ Réglages société</button>
+</nav>
+
+<main>
+
+<!-- ==================== TABLEAU DE BORD ==================== -->
+<section id="tab-dashboard">
+  <div class="tab-banner no-print"><div class="tb-title">📊 Tableau de bord — vue d'ensemble du parc</div><div class="tb-art" id="art-dashboard"></div></div>
+  <!-- Menu en carreaux — thème maintenance -->
+  <div class="menu-tiles no-print">
+    <div class="mtile t-blue" onclick="showTab('vehicles')"><span class="mi">🚙</span><b>Machines</b><small>Parc &amp; unités</small></div>
+    <div class="mtile t-green" onclick="showTab('daily')"><span class="mi">📅</span><b>Pointage hebdo</b><small>Km &amp; heures</small></div>
+    <div class="mtile t-orange" onclick="showTab('prevplan')"><span class="mi">🗓️</span><b>Planning préventif</b><small>Gammes &amp; échéances</small></div>
+    <div class="mtile t-red" onclick="showTab('prevexec')"><span class="mi">🔧</span><b>Exécution</b><small>Interventions à faire</small><span class="mcnt" id="mCntExec"></span></div>
+    <div class="mtile t-purple" onclick="showTab('fiche')"><span class="mi">📋</span><b>Fiche entretien</b><small>Par machine</small></div>
+    <div class="mtile t-red" onclick="showTab('requests')"><span class="mi">📨</span><b>Demandes de service</b><small>Bons &amp; suivi</small><span class="mcnt" id="mCntReq"></span></div>
+    <div class="mtile t-blue" onclick="showTab('history')"><span class="mi">📜</span><b>Historique</b><small>Toutes les interventions</small></div>
+    <div class="mtile t-purple" onclick="showTab('synth')"><span class="mi">🗓️</span><b>Synthèse mensuelle</b><small>Bilan par mois</small></div>
+    <div class="mtile t-green" onclick="showTab('settings')"><span class="mi">🛠️</span><b>Réglages société</b><small>Logo &amp; couleurs</small></div>
+  </div>
+  <div class="cards" id="stats"></div>
+  <div class="card">
+    <h2>⚠️ Alertes &amp; échéances</h2>
+    <div id="alerts"></div>
+  </div>
+  <div class="card">
+    <h2>📋 État du parc</h2>
+    <table>
+      <thead><tr><th>Machine</th><th>Km</th><th>Heures</th><th>Contrôle de la semaine</th><th>Prochaine maintenance</th><th>Alertes</th></tr></thead>
+      <tbody id="fleetState"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== VÉHICULES ==================== -->
+<section id="tab-vehicles" hidden>
+  <div class="tab-banner no-print"><div class="tb-title">🚙 Machines — parc &amp; unités</div><div class="tb-art" id="art-vehicles"></div></div>
+  <div class="card no-print">
+    <h2>🏢 Unités <span class="count" id="unitCount">0</span></h2>
+    <form onsubmit="return saveUnit(event)" style="margin-bottom:14px">
+      <input type="hidden" id="unitId">
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
+        <div style="min-width:150px"><label>Code unité *</label><input id="unitCode" required placeholder="U-01"></div>
+        <div style="flex:1; min-width:220px"><label>Nom / désignation</label><input id="unitName" placeholder="Unité Chlef — Atelier central"></div>
+        <button class="btn btn-p" type="submit" id="unitSubmit">Enregistrer l'unité</button>
+        <button class="btn btn-s" type="button" id="unitCancel" onclick="resetUnitForm()" hidden>Annuler</button>
+      </div>
+    </form>
+    <table>
+      <thead><tr><th>Code</th><th>Nom</th><th>Machines</th><th class="no-print">Actions</th></tr></thead>
+      <tbody id="unitTable"></tbody>
+    </table>
+  </div>
+  <div class="card no-print">
+    <h2>➕ Ajouter une machine / un véhicule</h2>
+    <form id="vehForm" onsubmit="return saveVehicle(event)">
+      <input type="hidden" id="vehId">
+      <div class="grid">
+        <div><label>Code machine *</label><input id="vehPlate" required placeholder="ENG-001"></div>
+        <div><label>Marque</label><input id="vehBrand" placeholder="Renault, Iveco…"></div>
+        <div><label>Modèle / Type</label><input id="vehModel" placeholder="Master, Daily…"></div>
+        <div><label>Type</label>
+          <select id="vehType"><option>Fourgon</option><option>Camion</option><option>Utilitaire</option><option>Tracteur</option><option>Remorque</option><option>Engin / Chariot</option><option>Voiture de service</option></select>
+        </div>
+        <div><label>Kilométrage actuel *</label><input id="vehKm" type="number" min="0" required placeholder="120000"></div>
+        <div><label>Heures moteur actuelles</label><input id="vehHours" type="number" min="0" placeholder="3500"></div>
+        <div><label>Conducteur / Service</label><input id="vehDriver" placeholder="M. Dupont — Atelier"></div>
+        <div><label>Unité</label><select id="vehUnit"><option value="">— aucune —</option></select></div>
+      </div>
+      <div style="margin-top:14px; display:flex; gap:10px;">
+        <button class="btn btn-p" type="submit" id="vehSubmit">Enregistrer</button>
+        <button class="btn btn-s" type="button" id="vehCancel" onclick="resetVehForm()" hidden>Annuler</button>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>🚙 Parc machines <span class="count" id="vehCount">0</span></h2>
+    <div class="filters">
+      <div><label>Filtrer par unité</label><select id="vehUnitFilter" onchange="renderVehicles()"><option value="">Toutes les unités</option></select></div>
+    </div>
+    <table>
+      <thead><tr><th>Machine</th><th>Type</th><th>Km</th><th>Heures</th><th>Conducteur</th><th>Contrôle jour</th><th class="no-print">Actions</th></tr></thead>
+      <tbody id="vehTable"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== CONTRÔLE JOURNALIER ==================== -->
+<section id="tab-daily" hidden>
+  <div class="tab-banner no-print"><div class="tb-title">📅 Pointage hebdomadaire — km &amp; heures</div><div class="tb-art" id="art-daily"></div></div>
+  <div class="card no-print">
+    <div class="filters">
+      <div><label>Date du contrôle (dimanche de la semaine)</label><input type="date" id="dailyDate" onchange="renderDaily()"></div>
+      <div><label>Machine / Véhicule</label><select id="dailyVeh" onchange="renderDaily()"></select></div>
+    </div>
+    <h2 id="dailyTitle">✅ Pointage hebdomadaire</h2>
+    <p class="muted" style="margin-bottom:12px">Chaque <b>dimanche</b> : choisissez la machine ci-dessus puis pointez le <b>kilométrage</b> et les <b>heures moteur</b> ci-dessous. La date du pointage est celle du haut (dimanche de la semaine).</p>
+    <form onsubmit="return saveDaily(event)">
+      <div style="display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap;">
+        <div><label>Pointage kilométrage (km)</label><input id="dailyKm" type="number" min="0" style="width:180px" placeholder="relevé km"></div>
+        <div><label>Pointage horaire (h)</label><input id="dailyHours" type="number" min="0" style="width:180px" placeholder="relevé heures"></div>
+        <button class="btn btn-p" type="submit">💾 Enregistrer le pointage</button>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>📆 Contrôles des semaines précédentes</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Véhicule</th><th>Km pointé</th><th>Heures pointées</th><th>Observations</th></tr></thead>
+      <tbody id="dailyRecent"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== GAMMES MENSUELLES ==================== -->
+<section id="tab-monthly" hidden>
+  <div class="card no-print">
+    <h2>⚡ Gammes prédéfinies — 10 000 km &amp; 250 h</h2>
+    <div class="filters">
+      <div><label>Machine concernée</label><select id="presetVeh"></select></div>
+    </div>
+    <table>
+      <thead><tr><th>Intitulé</th><th>Périodicité</th><th>Opérations incluses</th><th class="no-print">Actions</th></tr></thead>
+      <tbody id="presetTable"></tbody>
+    </table>
+    <p class="muted" style="margin-top:10px">« + Ajouter » crée la gamme avec les compteurs actuels de la machine comme point de départ. Vous pouvez ensuite la modifier dans la liste du bas.</p>
+  </div>
+  <div class="card no-print">
+    <h2>🔁 Gammes successives A · C · D · E · F</h2>
+    <div class="filters">
+      <div><label>Machine concernée</label><select id="suitesVeh"></select></div>
+      <div><button class="btn btn-p" onclick="addAllSuites()" title="Une seule gamme à chaque 10 000 km — le contenu suit le cycle C·D·C·E·C·D·C·F">⚡ Créer la gamme de cycle — 10 000 km</button></div>
+    </div>
+    <table>
+      <thead><tr><th>Gamme</th><th>Intitulé</th><th>Déclenchement</th><th>Contenu (cumulatif)</th><th class="no-print">Actions</th></tr></thead>
+      <tbody id="suitesTable"></tbody>
+    </table>
+    <p class="muted" style="margin-top:10px"><b>Mode cycle (grille des 10 000 km) :</b> le bouton crée une <b>seule gamme réglée sur 10 000 km</b>. À chaque marque de 10 000 km, le contenu suit le cycle C → D → C → E → C → D → C → F : la <b>Gamme C</b> se déclenche au 1ᵉʳ tour, la <b>Gamme D</b> au tour suivant (10 000 km après C, et non « tous les 20 000 km »), la <b>Gamme E</b> au 4ᵉ tour et la <b>Gamme F</b> au 8ᵉ tour. Chaque gamme reprend les opérations de la précédente. La <b>Gamme A</b> (contrôle rapide) reste indépendante : tous les 1 000 km. Les boutons « ＋ Ajouter » créent des gammes séparées si vous préférez gérer chaque gamme à part.</p>
+  </div>
+  <div class="card no-print">
+    <h2>📖 Gammes du constructeur — carnet d'entretien</h2>
+    <div class="filters">
+      <div><label>Machine concernée</label><select id="cstrVeh"></select></div>
+      <div><label>Marque (constructeur)</label><select id="cstrBrand" onchange="renderConstructor()"></select></div>
+    </div>
+    <table>
+      <thead><tr><th>Intitulé</th><th>Périodicité constructeur</th><th>Opérations incluses</th><th class="no-print">Actions</th></tr></thead>
+      <tbody id="cstrTable"></tbody>
+    </table>
+    <p class="muted" style="margin-top:10px">Intervalles indicatifs d'après le carnet d'entretien constructeur — vérifiez toujours avec le carnet de votre machine (l'usage intensif peut raccourcir ces intervalles).</p>
+  </div>
+  <div class="card no-print">
+    <h2>➕ Ajouter une gamme personnalisée</h2>
+    <form onsubmit="return saveTask(event)">
+      <input type="hidden" id="taskId">
+      <div class="grid">
+        <div><label>Machine *</label><select id="taskVeh" required></select></div>
+        <div><label>Intitulé de la gamme *</label><input id="taskName" required placeholder="Vidange moteur + filtre"></div>
+        <div><label>Périodicité</label>
+          <select id="taskPeriodType">
+            <option value="monthly">Mensuelle (fixe)</option>
+            <option value="km">Tous les X km</option>
+            <option value="hours">Toutes les X heures</option>
+          </select>
+        </div>
+        <div><label>Intervalle (km, heures ou mois)</label><input id="taskInterval" type="number" min="1" value="1"></div>
+        <div><label>Dernière réalisation</label><input id="taskLastDate" type="date"></div>
+        <div><label>Km à la dernière réalisation</label><input id="taskLastKm" type="number" min="0" placeholder="si périodicité km"></div>
+        <div><label>Heures à la dernière réalisation</label><input id="taskLastHours" type="number" min="0" placeholder="si périodicité heures"></div>
+        <div><label>Durée estimée (h)</label><input id="taskDuration" type="number" min="0" step="0.5" placeholder="1.5"></div>
+        <div style="grid-column:1/-1"><label style="display:flex; align-items:center; gap:8px; font-size:.9rem; color:var(--txt); margin-top:2px"><input type="checkbox" id="taskPreventive" checked style="width:20px; height:20px"> <b>Entretien préventif</b> (décochez pour un entretien correctif)</label></div>
+        <div style="grid-column:1/-1"><label>Opérations comprises dans la gamme</label>
+          <textarea id="taskOps" rows="2" placeholder="Vidange huile, remplacement filtre à huile, contrôle filtre à air, graissage… (une opération par ligne)"></textarea>
+        </div>
+      </div>
+      <div style="margin-top:14px; display:flex; gap:10px;">
+        <button class="btn btn-p" type="submit">Enregistrer la gamme</button>
+        <button class="btn btn-s" type="button" onclick="resetTaskForm()" id="taskCancelBtn" hidden>Annuler</button>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>🔧 Planning des gammes <span class="count" id="taskCount">0</span></h2>
+    <table>
+      <thead><tr><th>Machine</th><th>Intitulé</th><th>Cycle</th><th>Périodicité</th><th>Dernière réalisation</th><th>Prochaine échéance</th><th>Avancement</th><th>État</th><th class="no-print">Actions</th></tr></thead>
+      <tbody id="taskTable"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== PLANNING ENTRETIEN PRÉVENTIF ==================== -->
+<section id="tab-prevplan" hidden>
+  <div class="tab-banner no-print"><div class="tb-title">🗓️ Planning entretien préventif</div><div class="tb-art" id="art-prevplan"></div></div>
+  <div class="cards" id="prevStats"></div>
+  <div class="card">
+    <h2>🛢️ Prochaine vidange — km restants</h2>
+    <p class="muted" style="margin-bottom:12px">🟢 Vert : plus de 2 000 km restants &nbsp;·&nbsp; 🟠 Orange : entre 1 000 et 2 000 km &nbsp;·&nbsp; 🔴 Rouge : moins de 1 000 km (ou dépassée).</p>
+    <table>
+      <thead><tr><th>Machine</th><th>Km actuels</th><th>Gamme de vidange</th><th>Vidange prévue à</th><th>Km restants</th><th>État</th><th class="no-print">Action</th></tr></thead>
+      <tbody id="vidangeTable"></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>📅 Plan d'entretien préventif <span class="count" id="prevCount">0</span></h2>
+    <p class="muted" style="margin-bottom:12px">Regroupe toutes les gammes marquées « préventif ». Les actions (✔ Fait, 📝 Contenu…) agissent sur la même gamme que dans l'onglet Documentation.</p>
+    <table>
+      <thead><tr><th>Machine</th><th>Intitulé</th><th>Prochaine gamme</th><th>Périodicité</th><th>Dernière réalisation</th><th>Prochaine échéance</th><th>Avancement</th><th>État</th><th class="no-print">Actions</th></tr></thead>
+      <tbody id="prevTable"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== EXÉCUTION ENTRETIEN PRÉVENTIF ==================== -->
+<section id="tab-prevexec" hidden>
+  <div class="tab-banner no-print"><div class="tb-title">🔧 Exécution entretien préventif</div><div class="tb-art" id="art-prevexec"></div></div>
+  <div class="card no-print">
+    <h2>📖 Contenu des gammes du cycle — A · C · D · E · F</h2>
+    <p class="muted" style="margin-bottom:12px">Remplissez vous-même les opérations de chaque gamme (bouton ✏️), puis validez — le contenu s'applique à toutes les machines.</p>
+    <table>
+      <thead><tr><th>Gamme</th><th>Intitulé</th><th>Déclenchement</th><th>Opérations</th><th class="no-print">Action</th></tr></thead>
+      <tbody id="gammeContentTable"></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>🔄 Cycle des gammes : C → D → C → E → C → D → C → F</h2>
+    <p class="muted" style="margin-bottom:12px">Pour chaque machine, la prochaine gamme attendue selon le cycle. Après chaque exécution, la suite du cycle est enregistrée et vous êtes averti automatiquement.</p>
+    <table>
+      <thead><tr><th>Machine</th><th>Prochaine gamme du cycle</th><th>Périodicité</th><th>Échéance (si planifiée)</th><th class="no-print">Actions</th></tr></thead>
+      <tbody id="cycleTable"></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>⚙️ À exécuter maintenant <span class="count" id="exCount">0</span></h2>
+    <p class="muted" style="margin-bottom:12px">Gammes préventives en retard ou à échéance proche. Après intervention, cliquez « ✔ Exécuter » : la prochaine échéance est recalculée automatiquement.</p>
+    <table>
+      <thead><tr><th>Machine</th><th>Gamme</th><th>État</th><th>Échéance</th><th>Opérations</th><th class="no-print">Action</th></tr></thead>
+      <tbody id="exTable"></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>✅ Dernières exécutions réalisées</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Machine</th><th>Gamme réalisée</th><th>Km / Heures</th><th>Coût</th></tr></thead>
+      <tbody id="exHist"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== FICHE ENTRETIEN PRÉVENTIF ==================== -->
+<section id="tab-fiche" hidden>
+  <div class="tab-banner no-print"><div class="tb-title">📋 Fiche entretien préventif</div><div class="tb-art" id="art-fiche"></div></div>
+  <div class="card no-print">
+    <h2>📋 Spécimen — Fiche d'entretien préventif</h2>
+    <form onsubmit="return saveFiche(event)">
+      <input type="hidden" id="ficheId">
+      <div class="specimen">
+        <div class="spec-head"><div class="spec-title">FICHE D'ENTRETIEN PRÉVENTIF</div></div>
+        <table class="ftable">
+          <tr><td rowspan="3" style="width:20%"><b>Pôle :</b><br><input id="fichePole" style="width:95%"><br><b>NT :</b><br><input id="ficheNT" style="width:95%"></td>
+              <td style="width:52%"><b>Désignation</b><br><input id="ficheDes" style="width:95%" placeholder="Machine / engin concerné"></td>
+              <td style="width:28%;text-align:center;background:#eee"><b>Ordonnateur</b></td></tr>
+          <tr><td><b>Code :</b> <input id="ficheCode" style="width:55%" placeholder="ENG-001" onchange="fillFicheGammeOptions()"> &nbsp;<b>Date :</b> <input type="date" id="ficheDate" style="width:32%"></td>
+              <td><b>Nom :</b><input id="ficheOrdNom" style="width:95%"><b>Prénom :</b><input id="ficheOrdPre" style="width:95%"></td></tr>
+          <tr><td><b>Kilométrage/Heures d'utilisation :</b> <input id="ficheCompteur" style="width:55%" placeholder="ex : 118000 km ou 3500 h"></td><td></td></tr>
+        </table>
+        <table class="ftable">
+          <tr><th>Intervenants</th><th>Responsable atelier d'entretien</th><th>Vérificateur</th></tr>
+          <tr>
+            <td><b>Nom :</b><br><input id="ficheIntNom" style="width:95%"><br><b>Date :</b><br><input type="date" id="ficheIntDate" style="width:95%"><br><b>Visa :</b><br><input id="ficheIntVisa" style="width:95%"></td>
+            <td><b>Date :</b><br><input type="date" id="ficheRespDate" style="width:95%"><br><b>Visa :</b><br><input id="ficheRespVisa" style="width:95%"></td>
+            <td><b>Date :</b><br><input type="date" id="ficheVerifDate" style="width:95%"><br><b>Visa :</b><br><input id="ficheVerifVisa" style="width:95%"></td>
+          </tr>
+          <tr><td colspan="3"><b><u>Observation</u> : Opération non effectuée (motif)</b><br><input id="ficheObs" style="width:98%"></td></tr>
+        </table>
+        <table class="ftable">
+          <tr><th style="width:16%">Gamme</th><th>Nature des travaux à effectuer</th><th style="width:32%">Type de filtres à changer</th></tr>
+          <tr>
+            <td><select id="ficheGamme" style="width:95%" onchange="fillFicheNature()"></select></td>
+            <td><textarea id="ficheNature" rows="3" style="width:95%" placeholder="Opérations réalisées…"></textarea></td>
+            <td><textarea id="ficheFiltres" rows="3" style="width:95%" placeholder="huile, air, habitacle, hydraulique…"></textarea></td>
+          </tr>
+        </table>
+        <table class="ftable">
+          <tr><th style="width:22%">Lubrifiant</th><th>Type</th><th>Quantité</th><th>Prix Unitaire</th><th>Montant</th></tr>
+          <tr><td><b>Huile Moteur</b></td><td><input id="fl0t" style="width:90%"></td><td><input type="number" id="fl0q" min="0" step="0.5" oninput="calcFiche()" style="width:80%"></td><td><input type="number" id="fl0p" min="0" step="0.01" oninput="calcFiche()" style="width:80%"></td><td><input id="fl0m" readonly style="width:80%"></td></tr>
+          <tr><td><b>Huile Hydraulique</b></td><td><input id="fl1t" style="width:90%"></td><td><input type="number" id="fl1q" min="0" step="0.5" oninput="calcFiche()" style="width:80%"></td><td><input type="number" id="fl1p" min="0" step="0.01" oninput="calcFiche()" style="width:80%"></td><td><input id="fl1m" readonly style="width:80%"></td></tr>
+          <tr><td><b>Huile de transmission</b></td><td><input id="fl2t" style="width:90%"></td><td><input type="number" id="fl2q" min="0" step="0.5" oninput="calcFiche()" style="width:80%"></td><td><input type="number" id="fl2p" min="0" step="0.01" oninput="calcFiche()" style="width:80%"></td><td><input id="fl2m" readonly style="width:80%"></td></tr>
+          <tr><td><b>Graisse</b></td><td><input id="fl3t" style="width:90%"></td><td><input type="number" id="fl3q" min="0" step="0.5" oninput="calcFiche()" style="width:80%"></td><td><input type="number" id="fl3p" min="0" step="0.01" oninput="calcFiche()" style="width:80%"></td><td><input id="fl3m" readonly style="width:80%"></td></tr>
+          <tr><td colspan="3"></td><td style="text-align:right"><b>Total lubrifiant</b></td><td><input id="ficheTotalLub" readonly style="width:80%"></td></tr>
+        </table>
+        <table class="ftable">
+          <tr><th style="width:22%" rowspan="2">Main d'œuvre</th><th>Nbr d'heures</th><th>Prix Unitaire</th><th>Montant</th></tr>
+          <tr><td><input type="number" id="ficheMoH" min="0" step="0.5" oninput="calcFiche()" style="width:80%"></td><td><input type="number" id="ficheMoP" min="0" step="0.01" oninput="calcFiche()" style="width:80%"></td><td><input id="ficheMoM" readonly style="width:80%"></td></tr>
+        </table>
+        <table class="ftable">
+          <tr><th style="width:22%" rowspan="2">Autres charges</th><th>Désignation</th><th>Montant</th></tr>
+          <tr><td><textarea id="ficheAutresDes" rows="2" style="width:95%"></textarea></td><td><input type="number" id="ficheAutresM" min="0" step="0.01" oninput="calcFiche()" style="width:80%"></td></tr>
+          <tr><td></td><td style="text-align:right"><b>Total autres charges</b></td><td><input id="ficheTotalAutres" readonly style="width:80%"></td></tr>
+          <tr><td colspan="2" style="text-align:center;font-size:1.05rem"><b>TOTAL</b></td><td><input id="ficheTotal" readonly style="width:80%;font-weight:bold"></td></tr>
+        </table>
+        <div class="fiche-foot"><span>3/4</span><span>PRO-20-ENR-02 vA</span></div>
+      </div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="ficheCompta" checked style="width:20px;height:20px"> <b>Comptabiliser comme exécution de la gamme</b> (met à jour la gamme, le cycle 10 000 km et l'historique)</label>
+      <div style="display:flex; gap:10px; margin-top:12px;">
+        <button class="btn btn-p" type="submit">💾 Enregistrer la fiche</button>
+        <button class="btn btn-s" type="button" onclick="resetFicheForm()">↺ Vider le spécimen</button>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>📋 Fiches enregistrées <span class="count" id="ficheCount">0</span></h2>
+    <table>
+      <thead><tr><th>Date</th><th>Code</th><th>Désignation</th><th>Gamme</th><th>Total (€)</th><th class="no-print">Actions</th></tr></thead>
+      <tbody id="ficheTable"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== DEMANDES DE SERVICE ==================== -->
+<section id="tab-requests" hidden>
+  <div class="tab-banner no-print"><div class="tb-title">📨 Demandes de service</div><div class="tb-art" id="art-requests"></div></div>
+  <div class="card no-print">
+    <h2>📝 Spécimen — Demande de service</h2>
+    <form id="reqForm" onsubmit="return saveRequest(event)">
+      <input type="hidden" id="reqId">
+      <div class="specimen" style="margin-bottom:12px">
+        <div class="spec-head">
+          <img id="specLogo" alt="" hidden style="object-fit:contain;">
+          <div class="spec-title">DEMANDE DE SERVICE</div>
+          <div class="spec-num">N° <input id="reqNum" style="width:110px; text-align:center;"></div>
+        </div>
+        <div class="spec-row"><span style="min-width:120px"><b>Destinataire :</b></span><input id="reqDest" style="flex:1" placeholder="Service destinataire"><span><b>N°</b></span><input id="reqDestNum" style="width:110px"></div>
+        <div class="spec-row"><span style="min-width:120px"><b>Emetteur :</b></span><input id="reqBy" style="flex:1" placeholder="Nom / service émetteur"><span><b>Date :</b></span><input id="reqDate" type="date" style="width:150px"></div>
+        <div class="spec-nature">
+          <label><input type="checkbox" id="reqNat_fournir"> Veuillez Fournir</label>
+          <label><input type="checkbox" id="reqNat_faire"> Faire</label>
+          <label><input type="checkbox" id="reqNat_reparer"> Réparer</label>
+          <label><input type="checkbox" id="reqNat_controler"> Contrôler</label>
+          <label><input type="checkbox" id="reqNat_informer"> Informer</label>
+          <span style="margin-left:auto; display:flex; align-items:center; gap:6px;"><b>Date souhaitée</b><input id="reqWantDate" type="date" style="width:150px"></span>
+        </div>
+        <div class="spec-row" style="flex-wrap:wrap">
+          <span style="flex:1; min-width:200px; display:flex; gap:6px; align-items:center;"><b>Imputation</b><input id="reqImput" style="flex:1"></span>
+          <span style="flex:1; min-width:200px; display:flex; gap:6px; align-items:center;"><b>Lieu de livraison</b><input id="reqLieu" style="flex:1"></span>
+        </div>
+        <div class="spec-row" style="flex-wrap:wrap">
+          <span style="flex:1; min-width:220px; display:flex; gap:6px; align-items:center;"><b>Machine (parc)</b><select id="reqVeh" style="flex:1" onchange="fillReqTasks()"></select></span>
+          <span style="flex:1; min-width:220px; display:flex; gap:6px; align-items:center;"><b>Gamme (optionnel)</b><select id="reqTask" style="flex:1" onchange="toggleReqTaskName()"></select></span>
+        </div>
+        <div id="reqTaskNameWrap" class="spec-row" hidden><span style="flex:1; display:flex; gap:6px; align-items:center;"><b>Intitulé (autre)</b><input id="reqTaskName" style="flex:1" placeholder="Ex : remplacement d'une roue"></span></div>
+        <div class="spec-objet">
+          <div class="spec-mark">INTERNE</div>
+          <textarea id="reqObjet" rows="6" placeholder="Objet / description de la demande (entretien préventif demandé, pièces, travaux…)"></textarea>
+        </div>
+        <div class="spec-row">
+          <span style="flex:1; min-width:200px; display:flex; gap:6px; align-items:center;"><b>En charge</b><input id="reqCharge" style="flex:1"></span>
+          <span style="flex:1; min-width:200px; display:flex; gap:6px; align-items:center;"><b>Signature</b><input id="reqSign" style="flex:1"></span>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; margin-top:12px;">
+        <button class="btn btn-p" type="submit">📨 Envoyer la demande</button>
+        <button class="btn btn-s" type="button" id="reqCancel" onclick="resetReqForm()" hidden>Annuler</button>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>📨 Demandes reçues <span class="count" id="reqCount">0</span></h2>
+    <p class="muted" style="margin-bottom:12px">Demandes d'intervention envoyées par les utilisateurs du parc. En mode serveur partagé, les demandes des autres utilisateurs arrivent automatiquement ici (avec notification).</p>
+    <table>
+      <thead><tr><th>N°</th><th>Date</th><th>Machine</th><th>Destinataire</th><th>Nature / Objet</th><th>Émetteur</th><th>Échéance</th><th>Statut</th><th class="no-print">Actions</th></tr></thead>
+      <tbody id="reqTable"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== HISTORIQUE ==================== -->
+<section id="tab-history" hidden>
+  <div class="tab-banner no-print"><div class="tb-title">📜 Historique des interventions</div><div class="tb-art" id="art-history"></div></div>
+  <div class="card">
+    <h2>📜 Historique des interventions</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Type</th><th>Véhicule</th><th>Entretien / Gamme</th><th>Compteur (km / h)</th><th class="no-print">Suppr.</th></tr></thead>
+      <tbody id="histTable"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== SYNTHÈSE MENSUELLE DES ENTRETIENS ==================== -->
+<section id="tab-synth" hidden>
+  <div class="tab-banner no-print"><div class="tb-title">🗓️ Synthèse mensuelle des entretiens</div><div class="tb-art" id="art-synth"></div></div>
+  <div class="card no-print">
+    <div class="filters">
+      <div><label>Année</label><select id="synthYear" onchange="renderSynth()"></select></div>
+      <div><label>Mois à consulter</label><select id="synthMonth" onchange="renderSynthMonth()"></select></div>
+    </div>
+  </div>
+  <div class="cards" id="synthStats"></div>
+  <div class="card">
+    <h2>📊 Entretiens par mois — <span id="synthTitle"></span></h2>
+    <table>
+      <thead><tr><th>Mois</th><th>Entretiens effectués</th><th>Machines concernées</th><th>Coût total</th><th class="no-print">Détail</th></tr></thead>
+      <tbody id="synthTable"></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2 id="synthMonthTitle">📅 Détail des entretiens</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Machine</th><th>Entretien réalisé</th><th>Km / Heures</th><th>Coût</th><th>Observations</th></tr></thead>
+      <tbody id="synthDetail"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== RÉGLAGES SOCIÉTÉ ==================== -->
+<section id="tab-settings" hidden>
+  <div class="tab-banner no-print"><div class="tb-title">⚙️ Réglages société</div><div class="tb-art" id="art-settings"></div></div>
+  <div class="card">
+    <h2>⚙️ Personnalisation — logo, nom de société, couleurs</h2>
+    <div class="grid">
+      <div><label>Nom de la société</label><input id="setName" placeholder="Ex : Transports Martin"></div>
+      <div><label>Couleur claire du bandeau</label><input type="color" id="setColor1" value="#1a6fb5" style="height:42px; padding:3px;"></div>
+      <div><label>Couleur foncée du bandeau</label><input type="color" id="setColor2" value="#0e4f80" style="height:42px; padding:3px;"></div>
+      <div><label>Logo de la société (PNG / JPG)</label><input type="file" id="setLogoFile" accept="image/*" onchange="setLogo(this)"></div>
+    </div>
+    <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-p" onclick="saveSettings()">💾 Enregistrer le nom &amp; les couleurs</button>
+      <button class="btn btn-s" onclick="removeLogo()">Retirer le logo</button>
+      <button class="btn btn-d" onclick="resetSettings()">↺ Tout réinitialiser</button>
+    </div>
+    <p class="muted" style="margin-top:12px">Le logo est appliqué immédiatement après sélection. Le nom et les couleurs s'appliquent après enregistrement. Tout est sauvegardé automatiquement et inclus dans les exports.</p>
+  </div>
+</section>
+
+</main>
+
+<dialog id="doneDialog">
+  <div class="dlg-head"><span id="doneTitle">Réaliser la gamme</span><button onclick="doneDialog.close()">✕</button></div>
+  <div class="dlg-body">
+    <form id="doneForm" onsubmit="return saveDone(event)">
+      <input type="hidden" id="doneTaskId">
+      <div class="grid">
+        <div><label>Date d'intervention</label><input type="date" id="doneDate" required></div>
+        <div><label>Km relevés à l'intervention</label><input type="number" id="doneKm" min="0"></div>
+        <div><label>Heures relevées</label><input type="number" id="doneHours" min="0"></div>
+        <div><label>Coût (€) — optionnel</label><input type="number" id="doneCost" min="0" step="0.01"></div>
+        <div><label>Intervenant</label><input id="doneBy" placeholder="Garage / interne"></div>
+        <div style="grid-column:1/-1"><label>Observations</label><textarea id="doneNotes" rows="2"></textarea></div>
+        <div style="grid-column:1/-1"><label style="display:flex; align-items:center; gap:8px; font-size:.9rem; color:var(--txt); margin-top:2px"><input type="checkbox" id="doneFiche" checked style="width:20px; height:20px"> <b>📋 Générer la fiche d'entretien préventif (PRO-20-ENR-02)</b> à compléter après l'enregistrement</label></div>
+      </div>
+    </form>
+  </div>
+  <div class="dlg-foot">
+    <button class="btn btn-s" type="button" onclick="doneDialog.close()">Annuler</button>
+    <button class="btn btn-p" type="submit" form="doneForm">✅ Marquer comme réalisée</button>
+  </div>
+</dialog>
+
+<dialog id="opsDialog">
+  <div class="dlg-head"><span id="opsTitle">Contenu de la gamme</span><button onclick="opsDialog.close()">✕</button></div>
+  <div class="dlg-body">
+    <form id="opsForm" onsubmit="return saveOps(event)">
+      <div class="grid">
+        <div><label>Intitulé de la gamme</label><input id="opsName"></div>
+        <div><label>Intervalle (<span id="opsUnit">km</span>)</label><input type="number" id="opsInterval" min="1"></div>
+      </div>
+      <div style="margin-top:12px; margin-bottom:10px"><label style="display:flex; align-items:center; gap:8px; font-size:.9rem; color:var(--txt)"><input type="checkbox" id="opsPreventive" style="width:20px; height:20px"> <b>Entretien préventif</b></label></div>
+      <div style="margin-top:12px"><label>Opérations comprises dans la gamme (une par ligne — libre, ajoutez/supprimez à volonté)</label>
+        <textarea id="opsList" rows="9" style="font-family:monospace; font-size:.85rem"></textarea></div>
+    </form>
+  </div>
+  <div class="dlg-foot">
+    <button class="btn btn-s" type="button" onclick="opsDialog.close()">Annuler</button>
+    <button class="btn btn-p" type="submit" form="opsForm">💾 Enregistrer le contenu</button>
+  </div>
+</dialog>
+
+<dialog id="gOpsDialog">
+  <div class="dlg-head"><span id="gOpsTitle">Contenu de la gamme</span><button onclick="gOpsDialog.close()">✕</button></div>
+  <div class="dlg-body">
+    <form id="gOpsForm" onsubmit="return saveGammeOps(event)">
+      <p class="muted" style="margin-bottom:10px">Remplissez les opérations <b>une par ligne</b> — ajoutez, supprimez ou reformulez à volonté. Cliquez <b>✅ Valider</b> pour appliquer à toutes les machines.</p>
+      <textarea id="gOpsText" rows="12" style="width:100%; font-family:monospace; font-size:.85rem"></textarea>
+    </form>
+  </div>
+  <div class="dlg-foot">
+    <button class="btn btn-s" type="button" onclick="gOpsDialog.close()">Annuler</button>
+    <button class="btn btn-p" type="submit" form="gOpsForm">✅ Valider le contenu</button>
+  </div>
+</dialog>
+
+<dialog id="repDialog">
+  <div class="dlg-head"><span id="repTitle">Réponse à la demande</span><button onclick="repDialog.close()">✕</button></div>
+  <div class="dlg-body">
+    <form id="repForm" onsubmit="return saveRep(event)">
+      <div class="grid">
+        <div style="grid-column:1/-1"><label>Réponse / travaux effectués</label><textarea id="repTexte" rows="3" placeholder="Réponse du service…"></textarea></div>
+        <div><label>Date reçue</label><input type="date" id="repDateRecue"></div>
+        <div><label>Date promise</label><input type="date" id="repDatePromise"></div>
+        <div><label>Date commencée</label><input type="date" id="repDateCommencee"></div>
+        <div><label>Date livrée</label><input type="date" id="repDateLivree"></div>
+        <div><label>En charge</label><input id="repCharge" placeholder="Service / intervenant"></div>
+        <div><label>Signature</label><input id="repSign"></div>
+        <div><label>BT n°</label><input id="repBT"></div>
+      </div>
+    </form>
+  </div>
+  <div class="dlg-foot">
+    <button class="btn btn-s" type="button" onclick="repDialog.close()">Annuler</button>
+    <button class="btn btn-p" type="submit" form="repForm">💾 Enregistrer la réponse</button>
+  </div>
+</dialog>
+
+<dialog id="emailDialog">
+  <div class="dlg-head"><span id="emailTitle">✉️ Envoyer la demande par email</span><button onclick="emailDialog.close()">✕</button></div>
+  <div class="dlg-body">
+    <form id="emailForm" onsubmit="return sendEmail(event)">
+      <div class="grid">
+        <div><label>Adresse email du destinataire *</label><input id="emailTo" type="email" required list="emailContactsList" placeholder="nom@societe.com"></div>
+        <datalist id="emailContactsList"></datalist>
+        <div><label>Objet du mail</label><input id="emailSubject"></div>
+        <div style="grid-column:1/-1"><label>Message (pré-rempli avec la demande — modifiable)</label><textarea id="emailBody" rows="12" style="font-family:monospace; font-size:.85rem"></textarea></div>
+      </div>
+    </form>
+    <p class="muted" style="margin-top:10px">« Ouvrir ma messagerie » lance votre logiciel de mail (Outlook, Thunderbird…) avec la demande déjà rédigée. Si vous utilisez Gmail/Outlook en web, cliquez plutôt « Copier le message » et collez-le dans un nouveau mail.</p>
+  </div>
+  <div class="dlg-foot">
+    <button class="btn btn-s" type="button" onclick="copyEmail()">📋 Copier le message</button>
+    <button class="btn btn-s" type="button" onclick="saveEmailContact()">💾 Mémoriser le contact</button>
+    <button class="btn btn-p" type="submit" form="emailForm">✉️ Ouvrir ma messagerie</button>
+  </div>
+</dialog>
+
+<dialog id="initDialog">
+  <div class="dlg-head"><span>⚙️ Initialiser les gammes — <span id="initVehName"></span></span><button onclick="initDialog.close()">✕</button></div>
+  <div class="dlg-body">
+    <p class="muted" style="margin-bottom:12px">Pour chaque gamme, entrez la <b>date</b> et le <b>compteur (km ou heures)</b> de la <b>dernière réalisation réelle</b> (carnet d'entretien, factures…). Ces valeurs sont le point de départ du calcul des prochaines échéances — chaque gamme enregistrée est <b>tracée dans l'Historique</b> (type « Point de départ »).</p>
+    <form id="initForm" onsubmit="return saveInit(event)">
+      <table>
+        <thead><tr><th>Gamme</th><th>Dernière réalisation</th><th>Compteur km</th><th>Compteur heures</th><th>Périodicité</th><th>Prochaine du cycle</th></tr></thead>
+        <tbody id="initBody"></tbody>
+      </table>
+    </form>
+  </div>
+  <div class="dlg-foot">
+    <button class="btn btn-s" type="button" onclick="initDialog.close()">Annuler</button>
+    <button class="btn btn-p" type="submit" form="initForm">💾 Enregistrer les points de départ</button>
+  </div>
+</dialog>
+
+<dialog id="lastMaintDialog">
+  <div class="dlg-head"><span>🔧 Dernier entretien — <span id="lmVehName"></span></span><button onclick="lastMaintDialog.close()">✕</button></div>
+  <div class="dlg-body">
+    <p class="muted" style="margin-bottom:12px">Indiquez la dernière vidange / gamme réalisée sur cet engin (carnet d'entretien, factures…). L'application crée la gamme de cycle 10 000 km et calcule les <b>prochains entretiens préventifs</b> à partir de ces valeurs.</p>
+    <form id="lmForm" onsubmit="return saveLastMaint(event)">
+      <div class="grid">
+        <div><label>Dernière gamme réalisée</label>
+          <select id="lmKey">
+            <option value="">— aucune information —</option>
+            <option value="A">Gamme A — contrôle rapide</option>
+            <option value="C">Gamme C — intermédiaire</option>
+            <option value="D">Gamme D — renforcée</option>
+            <option value="E">Gamme E — majeure</option>
+            <option value="F">Gamme F — grande révision</option>
+          </select>
+        </div>
+        <div><label>Date de cette dernière gamme</label><input type="date" id="lmDate"></div>
+        <div><label>Compteur km à cette date</label><input type="number" id="lmKm" min="0" placeholder="ex : 110000"></div>
+        <div><label>Compteur heures à cette date</label><input type="number" id="lmHours" min="0" placeholder="si engin"></div>
+      </div>
+    </form>
+  </div>
+  <div class="dlg-foot">
+    <button class="btn btn-s" type="button" onclick="lastMaintDialog.close()">Passer (à compléter plus tard)</button>
+    <button class="btn btn-p" type="submit" form="lmForm">💾 Enregistrer le dernier entretien</button>
+  </div>
+</dialog>
+
+<div id="printArea" style="display:none"></div>
+
+<div id="netBadge" class="net-local" title="Mode de stockage">💾 Local</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================ MODE LOCAL OU SERVEUR ============================ */
+/* Si la page est servie par le serveur partagé (http://…), les données sont
+   synchronisées automatiquement avec tous les utilisateurs connectés.
+   Si le fichier est ouvert directement (file://), tout reste local. */
+/* Réglages société par défaut (logo, nom, couleurs) — appliqués si aucune sauvegarde locale */
+const DEFAULT_SETTINGS={"logo": "data:image/webp;base64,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", "name": "COSIDER CONSTRUCTION", "acc": "#1a56b7", "acc2": "#fa0505"};
+function withDefaults(d){
+  const merged={vehicles:[],daily:[],tasks:[],history:[],requests:[],units:[],fiches:[],cycles:{},gammeOps:{},settings:{...DEFAULT_SETTINGS},...d};
+  merged.settings={...DEFAULT_SETTINGS,...(d.settings||{})};
+  return merged;
+}
+function load(){
+  try{ const d=JSON.parse(localStorage.getItem(KEY));
+    if(d) return withDefaults(d);
+  }catch(e){}
+  return withDefaults({});
+}
+const REMOTE=location.protocol==='http:'||location.protocol==='https:';
+const KEY='parc_maintenance_v1';
+let DB=load();
+let remoteRev=0;
+DB.cycles=DB.cycles||{};
+
+function save(){ localStorage.setItem(KEY,JSON.stringify(DB)); if(REMOTE) pushRemote(); }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600); }
+function today(){ return new Date().toISOString().slice(0,10); }
+function fmtD(d){ if(!d) return '—'; const [y,m,j]=d.split('-'); return j+'/'+m+'/'+y; }
+function getVeh(id){ return DB.vehicles.find(v=>v.id===id); }
+
+/* --------- Synchronisation serveur partagé (multi-utilisateurs) --------- */
+async function pullRemote(first){
+  try{
+    const r=await fetch('api/data');
+    if(!r.ok) return;
+    const d=await r.json();
+    if(!d||typeof d.rev!=='number') return;
+    if(first){ DB=withDefaults(d.data); remoteRev=d.rev; renderAll(); }
+    else if(d.rev!==remoteRev){
+      remoteRev=d.rev;
+      const ae=document.activeElement;
+      const typing=ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'||ae.tagName==='SELECT');
+      const dlgOpen=document.getElementById('doneDialog').open;
+      if(!typing&&!dlgOpen){ const incNew=((d.data.requests)||[]).filter(r=>r.status==='new').length, curNew=(DB.requests||[]).filter(r=>r.status==='new').length; DB=withDefaults(d.data); localStorage.setItem(KEY,JSON.stringify(DB)); renderAll(); toast(incNew>curNew?('📨 '+(incNew-curNew)+' nouvelle(s) demande(s) de service reçue(s)'):'🔄 Données mises à jour par un autre utilisateur'); }
+    }
+  }catch(e){}
+}
+async function pushRemote(){
+  if(!REMOTE) return;
+  try{
+    const r=await fetch('api/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rev:remoteRev,data:DB})});
+    const d=await r.json();
+    if(d&&typeof d.rev==='number') remoteRev=d.rev;
+  }catch(e){ toast('⚠ Serveur injoignable — données gardées en local'); }
+}
+
+/* Pointage hebdomadaire (chaque dimanche) — date + kilométrage + heures uniquement */
+/* --- Repères de semaine (lundi → dimanche) --- */
+function weekMonday(){ const d=new Date(); const dow=(d.getDay()+6)%7; const m=new Date(d); m.setDate(d.getDate()-dow); return m.toISOString().slice(0,10); }
+function weekSunday(){ const d=new Date(); const dow=(d.getDay()+6)%7; const s=new Date(d); s.setDate(d.getDate()-dow+6); return s.toISOString().slice(0,10); }
+
+/* ============================ ONGLETS ============================ */
+function showTab(name){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  ['dashboard','vehicles','daily','prevplan','prevexec','fiche','requests','history','synth','settings'].forEach(t=>document.getElementById('tab-'+t).hidden=(t!==name));
+  renderAll();
+}
+
+/* ============================ VÉHICULES ============================ */
+function saveVehicle(e){
+  e.preventDefault();
+  const id=document.getElementById('vehId').value;
+  const data={
+    plate:document.getElementById('vehPlate').value.trim().toUpperCase(),
+    brand:document.getElementById('vehBrand').value.trim(),
+    model:document.getElementById('vehModel').value.trim(),
+    type:document.getElementById('vehType').value,
+    km:+document.getElementById('vehKm').value||0,
+    hours:+document.getElementById('vehHours').value||0,
+    driver:document.getElementById('vehDriver').value.trim(),
+    unitId:document.getElementById('vehUnit')?.value||null
+  };
+  let newVehId=null;
+  if(id){
+    const v=getVeh(id); Object.assign(v,data);
+    toast('Véhicule modifié ✔');
+  }else{
+    if(DB.vehicles.some(v=>v.plate.toLowerCase()===data.plate.toLowerCase())){ alert('Une machine avec ce code existe déjà.'); return false; }
+    newVehId=uid();
+    DB.vehicles.push({id:newVehId,...data,createdAt:today()});
+    toast('Véhicule ajouté ✔');
+  }
+  save(); resetVehForm(); renderAll();
+  if(newVehId) openLastMaint(newVehId);
+  return false;
+}
+function editVehicle(id){
+  const v=getVeh(id);
+  document.getElementById('vehId').value=id;
+  document.getElementById('vehPlate').value=v.plate;
+  document.getElementById('vehBrand').value=v.brand||'';
+  document.getElementById('vehModel').value=v.model||'';
+  document.getElementById('vehType').value=v.type||'Utilitaire';
+  document.getElementById('vehKm').value=v.km||0;
+  document.getElementById('vehHours').value=v.hours||0;
+  document.getElementById('vehDriver').value=v.driver||'';
+  document.getElementById('vehUnit').value=v.unitId||'';
+  document.getElementById('vehSubmit').textContent='Mettre à jour';
+  document.getElementById('vehCancel').hidden=false;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function resetVehForm(){
+  document.getElementById('vehForm').reset();
+  document.getElementById('vehId').value='';
+  document.getElementById('vehSubmit').textContent='Enregistrer';
+  document.getElementById('vehCancel').hidden=true;
+}
+function deleteVehicle(id){
+  const v=getVeh(id);
+  if(!confirm('Supprimer "'+v.plate+'" ainsi que ses contrôles, gammes et historique ?')) return;
+  DB.vehicles=DB.vehicles.filter(x=>x.id!==id);
+  DB.daily=DB.daily.filter(x=>x.vehId!==id);
+  DB.tasks=DB.tasks.filter(x=>x.vehId!==id);
+  DB.history=DB.history.filter(x=>x.vehId!==id);
+  save(); renderAll(); toast('Véhicule supprimé');
+}
+
+/* ============================ UNITÉS ============================ */
+function getUnit(id){ return DB.units.find(u=>u.id===id); }
+function renderUnits(){
+  document.getElementById('unitCount').textContent=DB.units.length;
+  document.getElementById('unitTable').innerHTML=DB.units.map(u=>{
+    const n=DB.vehicles.filter(v=>v.unitId===u.id).length;
+    return `<tr>
+      <td><span class="badge b-info">${esc(u.code)}</span></td>
+      <td>${esc(u.name||'—')}</td>
+      <td>${n} machine(s)</td>
+      <td class="no-print"><div class="row-actions">
+        <button class="btn btn-s btn-sm" onclick="editUnit('${u.id}')">✏️</button>
+        <button class="btn btn-d btn-sm" onclick="deleteUnit('${u.id}')">🗑</button>
+      </div></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="4" class="empty">Aucune unité. Ajoutez-en (ex : U-01, U-02, U-03…).</td></tr>';
+  const opts=DB.units.map(u=>`<option value="${u.id}">${esc(u.code)}${u.name?' — '+esc(u.name):''}</option>`).join('');
+  const sel=document.getElementById('vehUnit'); if(sel){ const c=sel.value; sel.innerHTML='<option value="">— aucune —</option>'+opts; if(c&&getUnit(c)) sel.value=c; }
+  const f=document.getElementById('vehUnitFilter'); if(f){ const c=f.value; f.innerHTML='<option value="">Toutes les unités</option>'+opts; if(c&&getUnit(c)) f.value=c; }
+}
+function saveUnit(e){
+  e.preventDefault();
+  const id=document.getElementById('unitId').value;
+  const code=document.getElementById('unitCode').value.trim().toUpperCase();
+  const name=document.getElementById('unitName').value.trim();
+  if(!code) return false;
+  if(DB.units.some(u=>u.code.toLowerCase()===code.toLowerCase()&&u.id!==id)){ alert('Ce code unité existe déjà.'); return false; }
+  if(id){ Object.assign(DB.units.find(u=>u.id===id),{code,name}); toast('Unité modifiée ✔'); }
+  else{ DB.units.push({id:uid(),code,name}); toast('Unité '+code+' ajoutée ✔'); }
+  save(); resetUnitForm(); renderAll(); return false;
+}
+function editUnit(id){
+  const u=getUnit(id); if(!u) return;
+  document.getElementById('unitId').value=id;
+  document.getElementById('unitCode').value=u.code;
+  document.getElementById('unitName').value=u.name||'';
+  document.getElementById('unitSubmit').textContent='Mettre à jour';
+  document.getElementById('unitCancel').hidden=false;
+}
+function resetUnitForm(){
+  document.getElementById('unitId').value='';
+  document.getElementById('unitCode').value='';
+  document.getElementById('unitName').value='';
+  document.getElementById('unitSubmit').textContent="Enregistrer l'unité";
+  document.getElementById('unitCancel').hidden=true;
+}
+function deleteUnit(id){
+  const u=getUnit(id); if(!u) return;
+  const n=DB.vehicles.filter(v=>v.unitId===id).length;
+  if(!confirm('Supprimer l\'unité '+u.code+' ?'+(n?' Les '+n+' machine(s) restent au parc mais ne seront plus rattachées à une unité.':''))) return;
+  DB.units=DB.units.filter(x=>x.id!==id);
+  DB.vehicles.forEach(v=>{ if(v.unitId===id) v.unitId=null; });
+  save(); renderAll(); toast('Unité supprimée');
+}
+
+/* ============================ CONTRÔLE JOURNALIER ============================ */
+function lastDailyFor(vehId){
+  return DB.daily.filter(d=>d.vehId===vehId).sort((a,b)=>b.date.localeCompare(a.date))[0];
+}
+function renderDaily(){
+  const vehSel=document.getElementById('dailyVeh');
+  const date=document.getElementById('dailyDate').value||today();
+  const vid=vehSel.value;
+  const v=getVeh(vid);
+  document.getElementById('dailyTitle').textContent='✅ Pointage hebdomadaire — '+(v?v.plate:'')+' — semaine du '+fmtD(weekMonday())+' au '+fmtD(weekSunday());
+  const existing=DB.daily.find(d=>d.vehId===vid&&d.date===date);
+  document.getElementById('dailyKm').value=existing&&existing.km?existing.km:'';
+  document.getElementById('dailyHours').value=existing&&existing.hours?existing.hours:'';
+}
+function saveDaily(e){
+  e.preventDefault();
+  const vehId=document.getElementById('dailyVeh').value;
+  const date=document.getElementById('dailyDate').value||today();
+  const km=+document.getElementById('dailyKm').value||null;
+  const hours=+document.getElementById('dailyHours').value||null;
+  if(!km&&!hours){ alert('Entrez le kilométrage et/ou les heures.'); return false; }
+  const rec={id:uid(),vehId,date,results:{},observations:{},notes:'',km,hours,nok:0};
+  const idx=DB.daily.findIndex(d=>d.vehId===vehId&&d.date===date);
+  if(idx>=0){ rec.id=DB.daily[idx].id; DB.daily[idx]=rec; } else DB.daily.push(rec);
+  const v=getVeh(vehId);
+  if(v){ if(km) v.km=Math.max(v.km||0,km); if(hours) v.hours=Math.max(v.hours||0,hours); }
+  if(idx<0){ DB.history.unshift({id:uid(),date,type:'daily',vehId,label:'Pointage hebdomadaire'+(km?' — '+km.toLocaleString('fr-FR')+' km':'')+(hours?' — '+hours+' h':''),km,hours}); }
+  save(); renderAll(); toast('Pointage enregistré ✔'+(km?' '+km.toLocaleString('fr-FR')+' km':'')+(hours?' '+hours+' h':''));
+  return false;
+}
+
+/* ============================ GAMMES / TÂCHES ============================ */
+function saveTask(e){
+  e.preventDefault();
+  const id=document.getElementById('taskId').value;
+  const pt=document.getElementById('taskPeriodType').value;
+  const data={
+    vehId:document.getElementById('taskVeh').value,
+    name:document.getElementById('taskName').value.trim(),
+    periodType:pt,
+    interval:+document.getElementById('taskInterval').value||1,
+    lastDate:document.getElementById('taskLastDate').value||null,
+    lastKm:pt==='km'?(+document.getElementById('taskLastKm').value||0):null,
+    lastHours:pt==='hours'?(+document.getElementById('taskLastHours').value||0):null,
+    duration:+document.getElementById('taskDuration').value||null,
+    preventive:document.getElementById('taskPreventive').checked,
+    ops:document.getElementById('taskOps').value.split('\n').map(s=>s.trim()).filter(Boolean)
+  };
+  if(id){ Object.assign(DB.tasks.find(t=>t.id===id),data); toast('Gamme modifiée ✔'); }
+  else{
+    if(!data.lastDate) data.lastDate=today();
+    if(pt==='km'&&!data.lastKm) data.lastKm=getVeh(data.vehId)?.km||0;
+    if(pt==='hours'&&!data.lastHours) data.lastHours=getVeh(data.vehId)?.hours||0;
+    DB.tasks.push({id:uid(),...data}); toast('Gamme ajoutée ✔');
+  }
+  save(); resetTaskForm(); renderAll(); return false;
+}
+function resetTaskForm(){
+  document.getElementById('taskId').value='';
+  document.querySelectorAll('#tab-monthly form input:not([type=hidden]), #tab-monthly form textarea').forEach(el=>{ if(el.type==='checkbox')return; el.value=''; });
+  document.getElementById('taskInterval').value=1;
+  document.getElementById('taskCancelBtn').hidden=true;
+}
+function editTask(id){
+  const t=DB.tasks.find(t=>t.id===id);
+  document.getElementById('taskId').value=id;
+  document.getElementById('taskVeh').value=t.vehId;
+  document.getElementById('taskName').value=t.name;
+  document.getElementById('taskPeriodType').value=t.periodType;
+  document.getElementById('taskInterval').value=t.interval;
+  document.getElementById('taskLastDate').value=t.lastDate||'';
+  document.getElementById('taskLastKm').value=t.lastKm??'';
+  document.getElementById('taskLastHours').value=t.lastHours??'';
+  document.getElementById('taskDuration').value=t.duration??'';
+  document.getElementById('taskOps').value=(t.ops||[]).join('\n');
+  document.getElementById('taskPreventive').checked=t.preventive!==false;
+  document.getElementById('taskCancelBtn').hidden=false;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function deleteTask(id){
+  const t=DB.tasks.find(t=>t.id===id);
+  if(!confirm('Supprimer la gamme "'+t.name+'" ?')) return;
+  DB.tasks=DB.tasks.filter(x=>x.id!==id); save(); renderAll(); toast('Gamme supprimée');
+}
+
+/* Calcul de la prochaine échéance d'une gamme */
+function taskDue(t){
+  const v=getVeh(t.vehId); if(!v) return null;
+  let dueDate=null, remaining=null, total=null, basedOn='';
+  if(t.periodType==='monthly'){
+    const d=new Date(t.lastDate||today());
+    d.setMonth(d.getMonth()+(t.interval||1));
+    dueDate=d.toISOString().slice(0,10);
+    const daysLeft=Math.round((new Date(dueDate)-new Date(today()))/86400000);
+    total=30*(t.interval||1); remaining=daysLeft; basedOn='calendrier';
+  }else if(t.periodType==='km'){
+    const dueKm=(t.lastKm||0)+(t.interval||1);
+    remaining=dueKm-(v.km||0); total=t.interval||1; dueDate=null; basedOn='km';
+  }else{
+    const dueH=(t.lastHours||0)+(t.interval||1);
+    remaining=dueH-(v.hours||0); total=t.interval||1; dueDate=null; basedOn='heures';
+  }
+  let status='ok';
+  if(t.periodType==='monthly'){ if(remaining<0) status='overdue'; else if(remaining<=Math.max(2,total*0.2)) status='soon'; }
+  else if(t.periodType==='km'){ if(remaining<=0) status='overdue'; else if(remaining<=1500) status='soon'; }
+  else { if(remaining<=0) status='overdue'; else if(remaining<=total*0.15) status='soon'; }
+  return {dueDate,remaining,total,basedOn,status,
+    dueLabel: t.periodType==='monthly'?fmtD(dueDate)
+      : t.periodType==='km' ? (remaining<0
+          ? 'EN RETARD — dépassée de '+Math.round(-remaining).toLocaleString('fr-FR')+' km (prévue à '+(t.lastKm+t.interval).toLocaleString('fr-FR')+' km)'
+          : 'à '+(t.lastKm+t.interval).toLocaleString('fr-FR')+' km (reste '+Math.round(remaining).toLocaleString('fr-FR')+' km'+(remaining<=1500?' — ⚠ échéance proche !':'')+')')
+      : (remaining<0
+          ? 'EN RETARD — dépassée de '+Math.round(-remaining)+' h (prévue à '+(t.lastHours+t.interval)+' h)'
+          : 'à '+(t.lastHours+t.interval)+' h (reste '+Math.round(remaining)+' h)')};
+}
+function taskPct(t){
+  const d=taskDue(t); if(!d||d.total<=0) return 0;
+  let p;
+  if(t.periodType==='monthly') p=100-(d.remaining/d.total)*100;
+  else p=((d.total-Math.max(0,d.remaining))/d.total)*100;
+  return Math.max(0,Math.min(100,Math.round(p)));
+}
+
+/* Gammes « effectives » pour les échéances : si la machine a la gamme de cycle 10 000 km,
+   c'est elle qui pilote les échéances km — les autres gammes km séparées sont ignorées. */
+function effectiveTasks(vehId){
+  const cyc=DB.tasks.find(t=>t.vehId===vehId&&t.key==='CYCLE');
+  if(!cyc) return DB.tasks.filter(t=>t.vehId===vehId);
+  return [cyc,...DB.tasks.filter(t=>t.vehId===vehId&&t.key!=='CYCLE'&&!(t.periodType==='km'&&t.key&&CYCLE.includes(t.key)))];
+}
+
+/* ============================ RÉALISATION ============================ */
+let doneCtx=null;
+function openDone(taskId,requestId){
+  const t=DB.tasks.find(x=>x.id===taskId); const v=getVeh(t.vehId);
+  doneCtx={taskId,requestId:requestId||null};
+  document.getElementById('doneTitle').textContent='✔ Réaliser : '+t.name+' — '+v.plate;
+  document.getElementById('doneDate').value=today();
+  document.getElementById('doneKm').value=v.km||'';
+  document.getElementById('doneHours').value=v.hours||'';
+  document.getElementById('doneCost').value='';
+  document.getElementById('doneBy').value=window.CURRENT_USER||'';
+  document.getElementById('doneNotes').value='';
+  document.getElementById('doneDialog').showModal();
+}
+function saveDone(e){
+  e.preventDefault();
+  const t=DB.tasks.find(x=>x.id===doneCtx.taskId); if(!t) return false;
+  const date=document.getElementById('doneDate').value||today();
+  const km=+document.getElementById('doneKm').value||null;
+  const hours=+document.getElementById('doneHours').value||null;
+  t.lastDate=date;
+  if(t.periodType==='km'&&km) t.lastKm=km;
+  if(t.periodType==='hours'&&hours) t.lastHours=hours;
+  const v=getVeh(t.vehId);
+  if(v){ if(km) v.km=Math.max(v.km,km); if(hours) v.hours=Math.max(v.hours,hours); }
+  DB.history.unshift({id:uid(),date,type:'maintenance',vehId:t.vehId,label:'Gamme : '+t.name+(document.getElementById('doneBy').value?' — '+document.getElementById('doneBy').value:''),
+    km,hours,cost:+document.getElementById('doneCost').value||null,notes:document.getElementById('doneNotes').value.trim(),taskName:t.name});
+  /* --- Enchaînement automatique du cycle C-D-C-E-C-D-C-F --- */
+  let cycleMsg='';
+  if(t.key==='CYCLE'){
+    const st=DB.cycles[t.vehId]=DB.cycles[t.vehId]||{idx:0};
+    const executed=suiteByKey(CYCLE[st.idx%CYCLE.length]);
+    st.idx=(st.idx+1)%CYCLE.length;
+    const nx=nextCycle(t.vehId);
+    const v2=getVeh(t.vehId);
+    t.name='Gamme '+nx.key+' (10 000 km) — '+v2.plate;
+    cycleMsg='Gamme '+executed.key+' réalisée ✔ Prochaine : Gamme '+nx.key+' à '+((t.lastKm||0)+t.interval).toLocaleString('fr-FR')+' km';
+  }
+  const key=taskKey(t);
+  if(key&&CYCLE.includes(key)){
+    const st=DB.cycles[t.vehId]=DB.cycles[t.vehId]||{idx:0};
+    const expected=CYCLE[st.idx%CYCLE.length];
+    if(key===expected) st.idx=(st.idx+1)%CYCLE.length;
+    else st.idx=(CYCLE.lastIndexOf(key)+1)%CYCLE.length;
+    const nx=nextCycle(t.vehId);
+    cycleMsg=(key===expected?'':'⚠ Hors séquence (le cycle prévoyait la Gamme '+expected+'). ');
+    cycleMsg+='Prochaine gamme du cycle : '+nx.key+(nx.g?' ('+nx.g.interval.toLocaleString('fr-FR')+' km)':'');
+  }
+  let reqMsg='';
+  if(doneCtx.requestId){
+    const r=DB.requests.find(x=>x.id===doneCtx.requestId);
+    if(r){ r.status='treated'; r.treatedDate=date; reqMsg=' — Demande de service traitée ✔'; }
+  }
+  save(); document.getElementById('doneDialog').close(); renderAll();
+  if(document.getElementById('doneFiche')&&document.getElementById('doneFiche').checked) prefillFicheFromDone(t,date,km,hours);
+  toast((cycleMsg?('Gamme réalisée ✔ '+cycleMsg):'Gamme marquée réalisée ✔ prochaine échéance recalculée')+reqMsg);
+  return false;
+}
+
+/* ============================ DEMANDES DE SERVICE ============================ */
+const REQ_PRIO_BADGE={Urgente:'b-bad',Normale:'b-info',Basse:'b-ok'};
+const REQ_STATUS={new:['🆕 Nouvelle','b-warn'],planned:['📅 Planifiée','b-info'],treated:['✔ Traitée','b-ok'],refused:['✖ Refusée','b-bad']};
+function fillReqTasks(){
+  const sel=document.getElementById('reqTask'); if(!sel) return;
+  const vid=document.getElementById('reqVeh').value;
+  const cur=sel.value;
+  sel.innerHTML='<option value="">— choisir une gamme —</option>'
+    +DB.tasks.filter(t=>t.vehId===vid).map(t=>`<option value="${t.id}">${t.name}</option>`).join('')
+    +'<option value="other">Autre intervention (à préciser)</option>';
+  if(cur) sel.value=cur;
+  toggleReqTaskName();
+}
+function toggleReqTaskName(){
+  const w=document.getElementById('reqTaskNameWrap'); if(w) w.hidden=document.getElementById('reqTask').value!=='other';
+}
+const NATURES=[['fournir','Veuillez Fournir'],['faire','Faire'],['reparer','Réparer'],['controler','Contrôler'],['informer','Informer']];
+function nextReqNum(){ DB.reqCounter=DB.reqCounter||337478; return DB.reqCounter+1; }
+function readSpecimen(){
+  return {
+    num:document.getElementById('reqNum').value.trim(),
+    destinataire:document.getElementById('reqDest').value.trim(),
+    destNum:document.getElementById('reqDestNum').value.trim(),
+    by:document.getElementById('reqBy').value.trim(),
+    dateEmission:document.getElementById('reqDate').value||today(),
+    nature:NATURES.filter(n=>document.getElementById('reqNat_'+n[0]).checked).map(n=>n[0]),
+    wantDate:document.getElementById('reqWantDate').value||null,
+    imputation:document.getElementById('reqImput').value.trim(),
+    lieu:document.getElementById('reqLieu').value.trim(),
+    vehId:document.getElementById('reqVeh').value||null,
+    taskId:(()=>{const v=document.getElementById('reqTask').value; return (v&&v!=='other')?v:null;})(),
+    label:(()=>{const v=document.getElementById('reqTask').value; if(v==='other')return document.getElementById('reqTaskName').value.trim()||'Intervention diverse'; if(v)return ((DB.tasks.find(t=>t.id===v)||{}).name||'Gamme'); return 'Intervention à définir';})(),
+    objet:document.getElementById('reqObjet').value.trim(),
+    enCharge:document.getElementById('reqCharge').value.trim(),
+    signature:document.getElementById('reqSign').value.trim()
+  };
+}
+function saveRequest(e){
+  e.preventDefault();
+  const id=document.getElementById('reqId').value;
+  const d=readSpecimen();
+  if(!d.destinataire&&!d.vehId){ alert('Indiquez au moins le destinataire ou la machine.'); return false; }
+  if(!d.num){ d.num=String(nextReqNum()); }
+  DB.reqCounter=Math.max(DB.reqCounter||337478,parseInt(d.num,10)||0);
+  if(id){ Object.assign(DB.requests.find(r=>r.id===id),d); toast('Demande N° '+d.num+' modifiée ✔'); }
+  else{
+    DB.requests.push({id:uid(),status:'new',createdAt:today(),...d});
+    toast('📨 Demande de service N° '+d.num+' enregistrée');
+  }
+  save(); resetReqForm(); renderAll(); return false;
+}
+function resetReqForm(){
+  const f=document.getElementById('reqForm'); if(f) f.reset();
+  document.getElementById('reqId').value='';
+  document.getElementById('reqNum').value=nextReqNum();
+  document.getElementById('reqDate').value=today();
+  document.getElementById('reqCancel').hidden=true;
+  fillReqTasks();
+}
+function editRequest(id){
+  const r=DB.requests.find(x=>x.id===id); if(!r) return;
+  document.getElementById('reqId').value=id;
+  document.getElementById('reqNum').value=r.num||'';
+  document.getElementById('reqDest').value=r.destinataire||'';
+  document.getElementById('reqDestNum').value=r.destNum||'';
+  document.getElementById('reqBy').value=r.by||'';
+  document.getElementById('reqDate').value=r.dateEmission||today();
+  NATURES.forEach(n=>{ document.getElementById('reqNat_'+n[0]).checked=(r.nature||[]).includes(n[0]); });
+  document.getElementById('reqWantDate').value=r.wantDate||'';
+  document.getElementById('reqImput').value=r.imputation||'';
+  document.getElementById('reqLieu').value=r.lieu||'';
+  document.getElementById('reqVeh').value=r.vehId||'';
+  fillReqTasks();
+  document.getElementById('reqTask').value=r.taskId||'other';
+  if(!r.taskId) document.getElementById('reqTaskName').value=(r.label&&r.label!=='Intervention à définir')?r.label:'';
+  toggleReqTaskName();
+  document.getElementById('reqObjet').value=r.objet||'';
+  document.getElementById('reqCharge').value=r.enCharge||'';
+  document.getElementById('reqSign').value=r.signature||'';
+  document.getElementById('reqCancel').hidden=false;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+let repCtx=null;
+function openRep(id){
+  const r=DB.requests.find(x=>x.id===id); if(!r) return;
+  repCtx=id;
+  const v=getVeh(r.vehId);
+  document.getElementById('repTitle').textContent='Réponse — Demande N° '+(r.num||'')+(v?' — '+v.plate:'');
+  const p=r.reponse||{};
+  document.getElementById('repTexte').value=p.texte||'';
+  document.getElementById('repDateRecue').value=p.dateRecue||today();
+  document.getElementById('repDatePromise').value=p.datePromise||'';
+  document.getElementById('repDateCommencee').value=p.dateCommencee||'';
+  document.getElementById('repDateLivree').value=p.dateLivree||'';
+  document.getElementById('repCharge').value=p.enCharge||'';
+  document.getElementById('repSign').value=p.signature||'';
+  document.getElementById('repBT').value=p.bt||'';
+  document.getElementById('repDialog').showModal();
+}
+function saveRep(e){
+  e.preventDefault();
+  const r=DB.requests.find(x=>x.id===repCtx); if(!r) return false;
+  r.reponse={
+    texte:document.getElementById('repTexte').value.trim(),
+    dateRecue:document.getElementById('repDateRecue').value||today(),
+    datePromise:document.getElementById('repDatePromise').value||null,
+    dateCommencee:document.getElementById('repDateCommencee').value||null,
+    dateLivree:document.getElementById('repDateLivree').value||null,
+    enCharge:document.getElementById('repCharge').value.trim(),
+    signature:document.getElementById('repSign').value.trim(),
+    bt:document.getElementById('repBT').value.trim()
+  };
+  if(r.reponse.dateLivree) r.status='treated';
+  else if(r.reponse.datePromise&&r.status!=='treated') r.status='planned';
+  save(); document.getElementById('repDialog').close(); renderAll(); toast('Réponse enregistrée ✔');
+  return false;
+}
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function specimenHTML(r){
+  const v=getVeh(r.vehId);
+  const nat=k=>(r.nature||[]).includes(k)?'☑':'☐';
+  const NL={fournir:'Veuillez Fournir',faire:'Faire',reparer:'Réparer',controler:'Contrôler',informer:'Informer'};
+  const rep=r.reponse||{};
+  const logo=(DB.settings&&DB.settings.logo)?`<img src="${DB.settings.logo}" style="height:54px">`:'';
+  return `<div class="specimen">
+    <div class="spec-head">${logo}<div class="spec-title">DEMANDE DE SERVICE</div><div class="spec-num">N° ${esc(r.num)}</div></div>
+    <div class="spec-row"><b>Destinataire :</b> ${esc(r.destinataire)||'…'}${r.destNum?' &nbsp;&nbsp;—&nbsp;&nbsp; <b>N°</b> '+esc(r.destNum):''}</div>
+    <div class="spec-row"><b>Emetteur :</b> ${esc(r.by)||'…'} &nbsp;&nbsp;&nbsp;&nbsp; <b>Date :</b> ${r.dateEmission?fmtD(r.dateEmission):fmtD(r.createdAt||today())}</div>
+    <div class="spec-row spec-nature" style="color:#111">${Object.keys(NL).map(k=>`<span>${nat(k)} ${NL[k]}</span>`).join('')}<span style="margin-left:auto"><b>Date souhaitée :</b> ${r.wantDate?fmtD(r.wantDate):'…'}</span></div>
+    <div class="spec-row"><b>Imputation :</b> ${esc(r.imputation)||'…'} &nbsp;&nbsp;&nbsp; <b>Lieu de livraison :</b> ${esc(r.lieu)||'…'}${v?' &nbsp;&nbsp;&nbsp; <b>Machine :</b> '+esc(v.plate):''}</div>
+    <div class="spec-objet"><div class="spec-mark">INTERNE</div><div style="white-space:pre-wrap;min-height:156px;padding:0 4px;position:relative;z-index:1;line-height:26px">${esc(r.objet)||'&nbsp;'}</div></div>
+    <div class="spec-row"><span style="flex:1"><b>En charge :</b> ${esc(r.enCharge)||'…'}</span><span style="flex:1"><b>Signature :</b> ${esc(r.signature)||'…'}</span></div>
+    <div class="spec-row" style="align-items:flex-start"><b style="min-width:80px">Réponse :</b><span style="flex:1;white-space:pre-wrap">${esc(rep.texte)||'…'}</span></div>
+    <div class="spec-row" style="flex-wrap:wrap;gap:18px">
+      <span><b>Date reçue :</b> ${rep.dateRecue?fmtD(rep.dateRecue):'…'}</span>
+      <span><b>Date promise :</b> ${rep.datePromise?fmtD(rep.datePromise):'…'}</span>
+      <span><b>Date commencée :</b> ${rep.dateCommencee?fmtD(rep.dateCommencee):'…'}</span>
+      <span><b>Date livrée :</b> ${rep.dateLivree?fmtD(rep.dateLivree):'…'}</span>
+      <span><b>BT n° :</b> ${esc(rep.bt)||'…'}</span>
+    </div>
+    <div class="spec-row"><span style="flex:1"><b>En charge :</b> ${esc(rep.enCharge)||'…'}</span><span style="flex:1"><b>Signature :</b> ${esc(rep.signature)||'…'}</span></div>
+  </div>`;
+}
+function printRequest(id){
+  const r=DB.requests.find(x=>x.id===id); if(!r) return;
+  document.getElementById('printArea').innerHTML=specimenHTML(r);
+  window.print();
+}
+function deleteRequest(id){
+  if(!confirm('Supprimer cette demande de service ?')) return;
+  DB.requests=DB.requests.filter(x=>x.id!==id); save(); renderAll(); toast('Demande supprimée');
+}
+function planRequest(id){
+  const r=DB.requests.find(x=>x.id===id); if(!r) return;
+  const d=prompt('Date de planification (AAAA-MM-JJ) :',today());
+  if(!d) return;
+  r.status='planned'; r.planDate=d; save(); renderAll(); toast('Demande planifiée pour le '+fmtD(d)+' 📅');
+}
+function refuseRequest(id){
+  const r=DB.requests.find(x=>x.id===id); if(!r) return;
+  if(!confirm('Refuser cette demande ?')) return;
+  r.status='refused'; save(); renderAll(); toast('Demande refusée');
+}
+function treatRequest(id){
+  const r=DB.requests.find(x=>x.id===id); if(!r) return;
+  if(r.taskId){ openDone(r.taskId,id); }
+  else{
+    if(!confirm('Marquer la demande comme traitée ?')) return;
+    r.status='treated'; r.treatedDate=today();
+    DB.history.unshift({id:uid(),date:today(),type:'maintenance',vehId:r.vehId,label:'Demande de service traitée : '+r.label+(r.by?' — demandeur : '+r.by:'')});
+    save(); renderAll(); toast('Demande marquée traitée ✔');
+  }
+}
+function emailText(r){
+  const v=getVeh(r.vehId);
+  const NL={fournir:'Veuillez Fournir',faire:'Faire',reparer:'Réparer',controler:'Contrôler',informer:'Informer'};
+  const nats=(r.nature||[]).map(k=>NL[k]).join(', ');
+  const rep=r.reponse;
+  const L=[];
+  L.push('DEMANDE DE SERVICE — N° '+(r.num||''));
+  L.push('Société : '+((DB.settings&&DB.settings.name)||''));
+  L.push('----------------------------------------');
+  L.push('Destinataire : '+(r.destinataire||'')+(r.destNum?'  (N° '+r.destNum+')':''));
+  L.push('Émetteur : '+(r.by||'')+' — Date : '+(r.dateEmission?fmtD(r.dateEmission):fmtD(r.createdAt||today())));
+  if(nats) L.push('Nature : '+nats);
+  L.push('Date souhaitée : '+(r.wantDate?fmtD(r.wantDate):'—'));
+  L.push('Imputation : '+(r.imputation||'—')+' — Lieu de livraison : '+(r.lieu||'—'));
+  if(v) L.push('Machine : '+v.plate+(v.brand?' ('+v.brand+' '+(v.model||'')+')':''));
+  L.push('----------------------------------------');
+  L.push('Objet :');
+  L.push(r.objet||'—');
+  if(r.enCharge||r.signature) L.push('En charge : '+(r.enCharge||'—')+' — Signature : '+(r.signature||'—'));
+  if(rep){
+    L.push('========================================');
+    L.push('RÉPONSE :');
+    if(rep.texte) L.push(rep.texte);
+    L.push('Date reçue : '+(rep.dateRecue?fmtD(rep.dateRecue):'—')+' — Date promise : '+(rep.datePromise?fmtD(rep.datePromise):'—'));
+    L.push('Date commencée : '+(rep.dateCommencee?fmtD(rep.dateCommencee):'—')+' — Date livrée : '+(rep.dateLivree?fmtD(rep.dateLivree):'—'));
+    if(rep.bt) L.push('BT n° : '+rep.bt);
+    if(rep.enCharge||rep.signature) L.push('En charge : '+(rep.enCharge||'')+' — Signature : '+(rep.signature||''));
+  }
+  return L.join('\n');
+}
+let emailCtx=null;
+function openEmail(id){
+  const r=DB.requests.find(x=>x.id===id); if(!r) return;
+  emailCtx=id;
+  const v=getVeh(r.vehId);
+  document.getElementById('emailTitle').textContent='✉️ Envoyer la demande N° '+(r.num||'')+(v?' — '+v.plate:'');
+  document.getElementById('emailSubject').value='Demande de service N° '+(r.num||'')+' — '+((DB.settings&&DB.settings.name)||'Service Préventif');
+  document.getElementById('emailBody').value=emailText(r);
+  fillEmailContacts();
+  document.getElementById('emailDialog').showModal();
+}
+function fillEmailContacts(){
+  const dl=document.getElementById('emailContactsList');
+  if(dl) dl.innerHTML=(DB.emailContacts||[]).map(e=>`<option value="${e}">`).join('');
+}
+function sendEmail(e){
+  e.preventDefault();
+  const r=DB.requests.find(x=>x.id===emailCtx); if(!r) return false;
+  const to=document.getElementById('emailTo').value.trim();
+  const sub=document.getElementById('emailSubject').value.trim()||'Demande de service';
+  const body=document.getElementById('emailBody').value;
+  if(!to) return false;
+  window.location.href='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+  r.emails=r.emails||[]; r.emails.push({to,date:today()});
+  DB.emailContacts=DB.emailContacts||[];
+  if(!DB.emailContacts.includes(to)) DB.emailContacts.push(to);
+  save(); renderAll(); toast("✉️ Votre messagerie s'ouvre avec la demande pré-remplie");
+  return false;
+}
+function copyEmail(){
+  const to=document.getElementById('emailTo').value.trim();
+  const sub=document.getElementById('emailSubject').value.trim();
+  const body=document.getElementById('emailBody').value;
+  const txt='Destinataire : '+to+'\nObjet : '+sub+'\n\n'+body;
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(()=>toast('📋 Message copié — collez-le dans votre messagerie (Gmail, Outlook…)')).catch(()=>{}); }
+  else{ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('📋 Message copié'); }
+}
+function saveEmailContact(){
+  const to=document.getElementById('emailTo').value.trim();
+  if(!to){ toast("Entrez d'abord une adresse email"); return; }
+  DB.emailContacts=DB.emailContacts||[];
+  if(!DB.emailContacts.includes(to)){ DB.emailContacts.push(to); save(); fillEmailContacts(); toast('💾 Contact mémorisé : '+to); }
+  else toast('Contact déjà mémorisé');
+}
+let initCtxVeh=null;
+function openInit(vidParam){
+  const vid=vidParam||document.getElementById('suitesVeh')?.value;
+  if(!vid||!getVeh(vid)){ alert("Choisissez d'abord une machine."); return; }
+  initCtxVeh=vid;
+  const v=getVeh(vid);
+  document.getElementById('initVehName').textContent=v.plate;
+  const per={monthly:'mois',km:'km',hours:'heures'};
+  document.getElementById('initBody').innerHTML=DB.tasks.filter(t=>t.vehId===vid).map(t=>`
+    <tr>
+      <td>${esc(t.name)}</td>
+      <td><input type="date" id="initDate_${t.id}" value="${t.lastDate||''}"></td>
+      <td><input type="number" min="0" id="initKm_${t.id}" value="${t.lastKm??''}" placeholder="km" style="width:110px"></td>
+      <td><input type="number" min="0" id="initH_${t.id}" value="${t.lastHours??''}" placeholder="h" style="width:110px"></td>
+      <td class="muted">${per[t.periodType]||''} / ${t.interval}</td>
+      ${t.key==='CYCLE'?`<td><select id="initCyc_${t.id}" style="min-width:140px">${['C','D','E','F'].map(k=>`<option value="${k}"${k===nextCycle(vid).key?' selected':''}>Gamme ${k}</option>`).join('')}</select></td>`:'<td class="muted">—</td>'}
+    </tr>`).join('')||'<tr><td colspan="6" class="empty">Aucune gamme pour cette machine — créez d’abord la gamme de cycle (bouton « ⚡ Créer la gamme de cycle »).</td></tr>';
+  document.getElementById('initDialog').showModal();
+}
+function saveInit(e){
+  e.preventDefault();
+  let n=0; const logged=[];
+  DB.tasks.forEach(t=>{
+    const di=document.getElementById('initDate_'+t.id); if(!di) return;
+    const kd=document.getElementById('initKm_'+t.id), hd=document.getElementById('initH_'+t.id);
+    if(di.value) t.lastDate=di.value;
+    if(kd&&kd.value!=='') t.lastKm=+kd.value;
+    if(hd&&hd.value!=='') t.lastHours=+hd.value;
+    const cs=document.getElementById('initCyc_'+t.id);
+    if(cs&&cs.value){
+      DB.cycles[initCtxVeh]=DB.cycles[initCtxVeh]||{idx:0};
+      DB.cycles[initCtxVeh].idx=CYCLE.indexOf(cs.value);
+      if(t.key==='CYCLE') t.name='Gamme '+cs.value+' (10 000 km) — '+getVeh(initCtxVeh).plate;
+    }
+    n++; logged.push(t);
+  });
+  logged.forEach(t=>{ DB.history.unshift({id:uid(),date:t.lastDate||today(),type:'init',vehId:t.vehId,label:'Point de départ — '+t.name,taskName:t.name,km:t.lastKm,hours:t.lastHours}); });
+  save(); document.getElementById('initDialog').close(); renderAll();
+  toast('⚙️ Points de départ enregistrés pour '+n+' gamme(s) — échéances recalculées, historique mis à jour');
+  return false;
+}
+function applyLastGamme(){
+  const vid=document.getElementById('initVeh2').value;
+  const key=document.getElementById('initLastKey').value;
+  if(!vid||!getVeh(vid)){ alert('Choisissez une machine.'); return; }
+  if(!key){ alert('Choisissez la dernière gamme réalisée.'); return; }
+  const v=getVeh(vid);
+  const date=document.getElementById('initLastDate').value||today();
+  const km=document.getElementById('initLastKm').value!==''?+document.getElementById('initLastKm').value:null;
+  const hours=document.getElementById('initLastHours').value!==''?+document.getElementById('initLastHours').value:null;
+  /* positionne le cycle : la gamme saisie est la dernière exécutée → la suivante du cycle devient attendue */
+  DB.cycles[vid]=DB.cycles[vid]||{idx:0};
+  if(key!=='A') DB.cycles[vid].idx=(CYCLE.indexOf(key)+1)%CYCLE.length;
+  const nx=nextCycle(vid);
+  const g=suiteByKey(nx.key);
+  let cyc=DB.tasks.find(t=>t.vehId===vid&&t.key==='CYCLE');
+  if(!cyc){
+    cyc={id:uid(),vehId:vid,name:'Gamme '+nx.key+' (10 000 km) — '+v.plate,key:'CYCLE',periodType:'km',interval:10000,
+      lastDate:date,lastKm:(km!=null?km:(v.km||0)),lastHours:hours,duration:null,preventive:true,ops:[...gammeOps(nx.key)]};
+    DB.tasks.push(cyc);
+  }else{
+    cyc.name='Gamme '+nx.key+' (10 000 km) — '+v.plate;
+    cyc.lastDate=date;
+    if(km!=null) cyc.lastKm=km;
+    if(hours!=null) cyc.lastHours=hours;
+    cyc.ops=[...gammeOps(nx.key)];
+  }
+  /* met aussi à jour la gamme séparée correspondante si elle existe (date/compteurs) */
+  DB.tasks.filter(t=>t.vehId===vid&&t.key===key).forEach(t=>{ t.lastDate=date; if(km!=null)t.lastKm=km; if(hours!=null)t.lastHours=hours; });
+  DB.history.unshift({id:uid(),date,type:'init',vehId:vid,label:'Point de départ — dernière gamme réalisée : Gamme '+key,taskName:'Gamme '+key,km:(km!=null?km:cyc.lastKm),hours:(hours!=null?hours:cyc.lastHours)});
+  save(); renderAll();
+  document.getElementById('initLastKey').value='';
+  toast('⚙️ Point de départ enregistré (dernière gamme : '+key+') — prochaine : Gamme '+nx.key+' à '+(((cyc.lastKm||0)+10000)).toLocaleString('fr-FR')+' km');
+}
+let lmCtxVeh=null;
+function openLastMaint(vehId){
+  lmCtxVeh=vehId;
+  const v=getVeh(vehId); if(!v) return;
+  document.getElementById('lmVehName').textContent=v.plate;
+  document.getElementById('lmKey').value='';
+  document.getElementById('lmDate').value=today();
+  document.getElementById('lmKm').value=v.km||'';
+  document.getElementById('lmHours').value=v.hours||'';
+  document.getElementById('lastMaintDialog').showModal();
+}
+function saveLastMaint(e){
+  e.preventDefault();
+  const v=getVeh(lmCtxVeh); if(!v) return false;
+  const key=document.getElementById('lmKey').value;
+  if(!key){ document.getElementById('lastMaintDialog').close(); toast('Machine ajoutée ✔ — point de départ à définir plus tard (onglet Exécution)'); return false; }
+  const date=document.getElementById('lmDate').value||today();
+  const km=document.getElementById('lmKm').value!==''?+document.getElementById('lmKm').value:null;
+  const hours=document.getElementById('lmHours').value!==''?+document.getElementById('lmHours').value:null;
+  DB.cycles[v.id]=DB.cycles[v.id]||{idx:0};
+  DB.cycles[v.id].idx=(CYCLE.indexOf(key)+1)%CYCLE.length;
+  const nx=nextCycle(v.id);
+  const g=suiteByKey(nx.key);
+  const cyc={id:uid(),vehId:v.id,name:'Gamme '+nx.key+' (10 000 km) — '+v.plate,key:'CYCLE',periodType:'km',interval:10000,lastDate:date,lastKm:(km!=null?km:(v.km||0)),lastHours:hours,duration:null,preventive:true,ops:[...gammeOps(nx.key)]};
+  DB.tasks.push(cyc);
+  DB.history.unshift({id:uid(),date,type:'init',vehId:v.id,label:'Point de départ — dernière gamme réalisée : Gamme '+key,taskName:'Gamme '+key,km:(km!=null?km:cyc.lastKm),hours:hours});
+  if(km!=null) v.km=Math.max(v.km||0,km);
+  if(hours!=null) v.hours=Math.max(v.hours||0,hours);
+  save(); document.getElementById('lastMaintDialog').close(); renderAll();
+  toast('✔ Machine + dernier entretien enregistrés — prochaine : Gamme '+nx.key+' à '+(((cyc.lastKm||0)+10000)).toLocaleString('fr-FR')+' km');
+  return false;
+}
+/* ============================ FICHE ENTRETIEN PRÉVENTIF ============================ */
+function calcFiche(){
+  let totL=0;
+  for(let i=0;i<4;i++){
+    const q=+document.getElementById('fl'+i+'q').value||0, p=+document.getElementById('fl'+i+'p').value||0;
+    const m=q*p; document.getElementById('fl'+i+'m').value=m?m.toFixed(2):''; totL+=m;
+  }
+  document.getElementById('ficheTotalLub').value=totL?totL.toFixed(2):'';
+  const h=+document.getElementById('ficheMoH').value||0, pm=+document.getElementById('ficheMoP').value||0;
+  const mm=h*pm; document.getElementById('ficheMoM').value=mm?mm.toFixed(2):'';
+  const aut=+document.getElementById('ficheAutresM').value||0;
+  document.getElementById('ficheTotalAutres').value=aut?aut.toFixed(2):'';
+  document.getElementById('ficheTotal').value=(totL+mm+aut).toFixed(2);
+}
+function fillFicheGammeOptions(){
+  const sel=document.getElementById('ficheGamme'); if(!sel) return;
+  const code=(document.getElementById('ficheCode').value||'').trim().toUpperCase();
+  const v=DB.vehicles.find(x=>x.plate===code);
+  const cur=sel.value;
+  sel.innerHTML='<option value="">— gamme —</option>'+DB.tasks.filter(t=>!v||t.vehId===v.id).map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
+  if(cur&&DB.tasks.some(t=>t.id===cur)){ sel.value=cur; }
+  else{
+    /* sélection automatique : la gamme programmée selon le cycle C-D-C-E-C-D-C-F */
+    const cyc=v?DB.tasks.find(t=>t.vehId===v.id&&t.key==='CYCLE'):null;
+    if(cyc){ sel.value=cyc.id; fillFicheNature(); }
+  }
+  /* compteur automatique d'après la machine */
+  if(v){
+    const cf=document.getElementById('ficheCompteur');
+    if(cf&&!cf.value){
+      if(v.km) cf.value=v.km.toLocaleString('fr-FR')+' km';
+      else if(v.hours) cf.value=v.hours+' h';
+    }
+  }
+}
+function fillFicheNature(){
+  const t=DB.tasks.find(x=>x.id===document.getElementById('ficheGamme').value);
+  if(t&&(t.ops||[]).length) document.getElementById('ficheNature').value=t.ops.join('\n');
+}
+function readFicheForm(){
+  const lub=[];
+  for(let i=0;i<4;i++){ lub.push({t:document.getElementById('fl'+i+'t').value.trim(),q:+document.getElementById('fl'+i+'q').value||0,p:+document.getElementById('fl'+i+'p').value||0,m:+document.getElementById('fl'+i+'m').value||0}); }
+  const taskId=document.getElementById('ficheGamme').value||null;
+  return {
+    pole:document.getElementById('fichePole').value.trim(),
+    des:document.getElementById('ficheDes').value.trim(),
+    code:document.getElementById('ficheCode').value.trim().toUpperCase(),
+    date:document.getElementById('ficheDate').value||today(),
+    nt:document.getElementById('ficheNT').value.trim(),
+    compteur:document.getElementById('ficheCompteur').value.trim(),
+    ordNom:document.getElementById('ficheOrdNom').value.trim(),
+    ordPre:document.getElementById('ficheOrdPre').value.trim(),
+    intNom:document.getElementById('ficheIntNom').value.trim(),
+    intDate:document.getElementById('ficheIntDate').value||null,
+    intVisa:document.getElementById('ficheIntVisa').value.trim(),
+    respDate:document.getElementById('ficheRespDate').value||null,
+    respVisa:document.getElementById('ficheRespVisa').value.trim(),
+    verifDate:document.getElementById('ficheVerifDate').value||null,
+    verifVisa:document.getElementById('ficheVerifVisa').value.trim(),
+    obs:document.getElementById('ficheObs').value.trim(),
+    taskId,
+    taskName:taskId?((DB.tasks.find(x=>x.id===taskId)||{}).name||''):'',
+    nature:document.getElementById('ficheNature').value.trim(),
+    filtres:document.getElementById('ficheFiltres').value.trim(),
+    lub,
+    totalLub:+document.getElementById('ficheTotalLub').value||0,
+    moH:+document.getElementById('ficheMoH').value||0,
+    moP:+document.getElementById('ficheMoP').value||0,
+    moM:+document.getElementById('ficheMoM').value||0,
+    autresDes:document.getElementById('ficheAutresDes').value.trim(),
+    autresM:+document.getElementById('ficheAutresM').value||0,
+    totalAutres:+document.getElementById('ficheTotalAutres').value||0,
+    total:+document.getElementById('ficheTotal').value||0
+  };
+}
+function saveFiche(e){
+  e.preventDefault();
+  const id=document.getElementById('ficheId').value;
+  const d=readFicheForm();
+  if(!d.code&&!d.des){ alert('Indiquez au moins le code machine ou la désignation.'); return false; }
+  if(id){ Object.assign(DB.fiches.find(f=>f.id===id),d); toast('Fiche modifiée ✔'); }
+  else{ DB.fiches.push({id:uid(),createdAt:today(),...d}); toast('📋 Fiche d’entretien préventif enregistrée'); }
+  if(d.taskId&&document.getElementById('ficheCompta').checked){
+    const t=DB.tasks.find(x=>x.id===d.taskId);
+    if(t){
+      t.lastDate=d.date;
+      const cpt=parseFloat((d.compteur||'').replace(',','.'))||null;
+      if(cpt!=null){
+        if(t.periodType==='km'&&t.lastKm!=null) t.lastKm=Math.max(t.lastKm,cpt); else if(t.periodType==='km') t.lastKm=cpt;
+        if(t.periodType==='hours'&&t.lastHours!=null) t.lastHours=Math.max(t.lastHours,cpt); else if(t.periodType==='hours') t.lastHours=cpt;
+        const v=getVeh(t.vehId);
+        if(v){ if(t.periodType==='km'&&cpt) v.km=Math.max(v.km||0,cpt); if(t.periodType==='hours'&&cpt) v.hours=Math.max(v.hours||0,cpt); }
+      }
+      let msg='';
+      if(t.key==='CYCLE'){
+        const st=DB.cycles[t.vehId]=DB.cycles[t.vehId]||{idx:0};
+        st.idx=(st.idx+1)%CYCLE.length;
+        const nx=nextCycle(t.vehId);
+        const vv=getVeh(t.vehId);
+        t.name='Gamme '+nx.key+' (10 000 km) — '+(vv?vv.plate:'');
+        msg=' — Cycle avancé : prochaine Gamme '+nx.key;
+      }
+      DB.history.unshift({id:uid(),date:d.date,type:'maintenance',vehId:t.vehId,label:'Fiche entretien préventif — '+t.name+(d.intNom?' — '+d.intNom:''),taskName:t.name,km:(t.periodType==='km'?cpt:null),hours:(t.periodType==='hours'?cpt:null)});
+      toast('📋 Fiche enregistrée ✔'+msg+' — gamme mise à jour');
+    }
+  }
+  save(); resetFicheForm(); renderAll(); return false;
+}
+function resetFicheForm(){
+  const f=document.querySelector('#tab-fiche form'); if(f) f.reset();
+  document.getElementById('ficheId').value='';
+  document.getElementById('ficheDate').value=today();
+  calcFiche();
+  fillFicheGammeOptions();
+}
+function editFiche(id){
+  const f=DB.fiches.find(x=>x.id===id); if(!f) return;
+  document.getElementById('ficheId').value=id;
+  document.getElementById('fichePole').value=f.pole||'';
+  document.getElementById('ficheDes').value=f.des||'';
+  document.getElementById('ficheCode').value=f.code||'';
+  document.getElementById('ficheDate').value=f.date||today();
+  document.getElementById('ficheNT').value=f.nt||'';
+  document.getElementById('ficheCompteur').value=f.compteur||'';
+  document.getElementById('ficheOrdNom').value=f.ordNom||'';
+  document.getElementById('ficheOrdPre').value=f.ordPre||'';
+  document.getElementById('ficheIntNom').value=f.intNom||'';
+  document.getElementById('ficheIntDate').value=f.intDate||'';
+  document.getElementById('ficheIntVisa').value=f.intVisa||'';
+  document.getElementById('ficheRespDate').value=f.respDate||'';
+  document.getElementById('ficheRespVisa').value=f.respVisa||'';
+  document.getElementById('ficheVerifDate').value=f.verifDate||'';
+  document.getElementById('ficheVerifVisa').value=f.verifVisa||'';
+  document.getElementById('ficheObs').value=f.obs||'';
+  fillFicheGammeOptions();
+  document.getElementById('ficheGamme').value=f.taskId||'';
+  document.getElementById('ficheNature').value=f.nature||'';
+  document.getElementById('ficheFiltres').value=f.filtres||'';
+  (f.lub||[]).forEach((l,i)=>{ if(i>3)return; document.getElementById('fl'+i+'t').value=l.t||''; document.getElementById('fl'+i+'q').value=l.q||''; document.getElementById('fl'+i+'p').value=l.p||''; });
+  document.getElementById('ficheMoH').value=f.moH||'';
+  document.getElementById('ficheMoP').value=f.moP||'';
+  document.getElementById('ficheAutresDes').value=f.autresDes||'';
+  document.getElementById('ficheAutresM').value=f.autresM||'';
+  calcFiche();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function deleteFiche(id){
+  if(!confirm('Supprimer cette fiche d’entretien préventif ?')) return;
+  DB.fiches=DB.fiches.filter(x=>x.id!==id); save(); renderAll(); toast('Fiche supprimée');
+}
+function ficheSpecimenHTML(f){
+  const logo=(DB.settings&&DB.settings.logo)?`<img src="${DB.settings.logo}" style="height:50px">`:'';
+  const lubRow=i=>{const l=(f.lub||[])[i]||{};return `<tr><td><b>${['Huile Moteur','Huile Hydraulique','Huile de transmission','Graisse'][i]}</b></td><td>${esc(l.t)||'…'}</td><td>${l.q||'…'}</td><td>${l.p?l.p+' DA':'…'}</td><td>${l.m?l.m.toFixed(2)+' DA':'…'}</td></tr>`;};
+  return `<div class="specimen">
+    <div class="spec-head">${logo}<div class="spec-title">FICHE D'ENTRETIEN PRÉVENTIF</div></div>
+    <table class="ftable">
+      <tr><td style="width:20%"><b>Pôle :</b> ${esc(f.pole)||'…'}<br><b>NT :</b> ${esc(f.nt)||'…'}</td>
+          <td style="width:52%"><b>Désignation</b> ${esc(f.des)||'…'}<br><b>Code :</b> ${esc(f.code)||'…'} &nbsp; <b>Date :</b> ${fmtD(f.date)}<br><b>Kilométrage/Heures d'utilisation :</b> ${esc(f.compteur)||'…'}</td>
+          <td style="width:28%"><b>Ordonnateur</b><br><b>Nom :</b> ${esc(f.ordNom)||'…'}<br><b>Prénom :</b> ${esc(f.ordPre)||'…'}</td></tr>
+    </table>
+    <table class="ftable">
+      <tr><th>Intervenants</th><th>Responsable atelier d'entretien</th><th>Vérificateur</th></tr>
+      <tr><td><b>Nom :</b> ${esc(f.intNom)||'…'}<br><b>Date :</b> ${f.intDate?fmtD(f.intDate):'…'}<br><b>Visa :</b> ${esc(f.intVisa)||'…'}</td>
+          <td><b>Date :</b> ${f.respDate?fmtD(f.respDate):'…'}<br><b>Visa :</b> ${esc(f.respVisa)||'…'}</td>
+          <td><b>Date :</b> ${f.verifDate?fmtD(f.verifDate):'…'}<br><b>Visa :</b> ${esc(f.verifVisa)||'…'}</td></tr>
+      <tr><td colspan="3"><b><u>Observation</u> : Opération non effectuée (motif)</b> ${esc(f.obs)||'…'}</td></tr>
+    </table>
+    <table class="ftable">
+      <tr><th style="width:16%">Gamme</th><th>Nature des travaux à effectuer</th><th style="width:32%">Type de filtres à changer</th></tr>
+      <tr><td>${esc(f.taskName)||'…'}</td><td style="white-space:pre-wrap">${esc(f.nature)||'…'}</td><td style="white-space:pre-wrap">${esc(f.filtres)||'…'}</td></tr>
+    </table>
+    <table class="ftable">
+      <tr><th style="width:22%">Lubrifiant</th><th>Type</th><th>Quantité</th><th>Prix Unitaire</th><th>Montant</th></tr>
+      ${lubRow(0)}${lubRow(1)}${lubRow(2)}${lubRow(3)}
+      <tr><td colspan="3"></td><td style="text-align:right"><b>Total lubrifiant</b></td><td>${f.totalLub?f.totalLub.toFixed(2)+' DA':'…'}</td></tr>
+    </table>
+    <table class="ftable">
+      <tr><th style="width:22%" rowspan="2">Main d'œuvre</th><th>Nbr d'heures</th><th>Prix Unitaire</th><th>Montant</th></tr>
+      <tr><td>${f.moH||'…'}</td><td>${f.moP?f.moP+' DA':'…'}</td><td>${f.moM?f.moM.toFixed(2)+' DA':'…'}</td></tr>
+    </table>
+    <table class="ftable">
+      <tr><th style="width:22%" rowspan="2">Autres charges</th><th>Désignation</th><th>Montant</th></tr>
+      <tr><td style="white-space:pre-wrap">${esc(f.autresDes)||'…'}</td><td>${f.autresM?f.autresM.toFixed(2)+' DA':'…'}</td></tr>
+      <tr><td></td><td style="text-align:right"><b>Total autres charges</b></td><td>${f.totalAutres?f.totalAutres.toFixed(2)+' DA':'…'}</td></tr>
+      <tr><td colspan="2" style="text-align:center;font-size:1.05rem"><b>TOTAL</b></td><td><b>${f.total?f.total.toFixed(2)+' DA':'…'}</b></td></tr>
+    </table>
+    <div class="fiche-foot"><span>3/4</span><span>PRO-20-ENR-02 vA</span></div>
+  </div>`;
+}
+function printFiche(id){
+  const f=DB.fiches.find(x=>x.id===id); if(!f) return;
+  document.getElementById('printArea').innerHTML=ficheSpecimenHTML(f);
+  window.print();
+}
+function renderFiches(){
+  const el=document.getElementById('ficheTable'); if(!el) return;
+  document.getElementById('ficheCount').textContent=DB.fiches.length;
+  fillFicheGammeOptions();
+  el.innerHTML=DB.fiches.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(f=>{
+    return `<tr>
+      <td>${fmtD(f.date)}</td><td><b>${esc(f.code)||'—'}</b></td><td>${esc(f.des)||'—'}</td><td>${esc(f.taskName||'—')}</td><td>${f.total?f.total.toLocaleString('fr-FR',{minimumFractionDigits:2})+' €':'—'}</td>
+      <td class="no-print"><div class="row-actions">
+        <button class="btn btn-s btn-sm" onclick="printFiche('${f.id}')" title="Imprimer la fiche">🖨</button>
+        <button class="btn btn-s btn-sm" onclick="editFiche('${f.id}')">✏️</button>
+        <button class="btn btn-d btn-sm" onclick="deleteFiche('${f.id}')">🗑</button>
+      </div></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="6" class="empty">Aucune fiche enregistrée. Remplissez le spécimen ci-dessus.</td></tr>';
+}
+function prefillFicheFromDone(t,date,km,hours){
+  const v=getVeh(t.vehId);
+  showTab('fiche');
+  document.getElementById('ficheCode').value=v?v.plate:'';
+  document.getElementById('ficheDate').value=date;
+  document.getElementById('ficheCompteur').value=t.periodType==='km'?(km?km+' km':''):(hours?hours+' h':'');
+  fillFicheGammeOptions();
+  document.getElementById('ficheGamme').value=t.id;
+  document.getElementById('ficheNature').value=(t.ops||[]).join('\n');
+  document.getElementById('ficheCompta').checked=false;
+  toast('📋 Fiche d’entretien préventif pré-remplie — complétez et enregistrez');
+}
+function reqBadge(st){ const s=REQ_STATUS[st]||['?','b-ok']; return `<span class="badge ${s[1]}">${s[0]}</span>`; }
+function renderRequests(){
+  const el=document.getElementById('reqTable'); if(!el) return;
+  document.getElementById('reqCount').textContent=DB.requests.length;
+  const lg=document.getElementById('specLogo');
+  if(lg){ if(DB.settings&&DB.settings.logo){ lg.src=DB.settings.logo; lg.hidden=false; } else lg.hidden=true; }
+  const natLbl={fournir:'Fournir',faire:'Faire',reparer:'Réparer',controler:'Contrôler',informer:'Informer'};
+  const rows=DB.requests.slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+  el.innerHTML=rows.map(r=>{
+    const v=getVeh(r.vehId);
+    const open=r.status==='new'||r.status==='planned';
+    const nats=(r.nature||[]).map(k=>`<span class="badge b-info">${natLbl[k]||k}</span>`).join(' ');
+    const ech=r.planDate?('📅 planifié '+fmtD(r.planDate)):(r.wantDate?('souhaité '+fmtD(r.wantDate)):(r.reponse&&r.reponse.datePromise?('promis '+fmtD(r.reponse.datePromise)):'—'));
+    return `<tr${r.status==='refused'?' style="opacity:.55"':''}>
+      <td><b>N° ${r.num||'—'}</b></td>
+      <td>${fmtD(r.dateEmission||r.createdAt)}</td>
+      <td><b>${v?v.plate:'—'}</b></td>
+      <td>${esc(r.destinataire)||'—'}</td>
+      <td>${nats||'—'}${r.objet?'<br><span class="muted">'+esc(r.objet.slice(0,70))+'</span>':''}</td>
+      <td>${esc(r.by)||'—'}</td>
+      <td>${ech}</td>
+      <td>${reqBadge(r.status)}</td>
+      <td class="no-print"><div class="row-actions">
+        <button class="btn btn-s btn-sm" onclick="printRequest('${r.id}')" title="Imprimer le spécimen rempli">🖨</button>
+        <button class="btn btn-s btn-sm" onclick="openEmail('${r.id}')" title="Envoyer par email">✉️</button>
+        ${open?`<button class="btn btn-p btn-sm" onclick="treatRequest('${r.id}')">✔ Traiter</button>
+        <button class="btn btn-s btn-sm" onclick="openRep('${r.id}')">📝 Réponse</button>
+        <button class="btn btn-s btn-sm" onclick="planRequest('${r.id}')">📅 Planifier</button>
+        <button class="btn btn-d btn-sm" onclick="refuseRequest('${r.id}')">✖ Refuser</button>
+        <button class="btn btn-s btn-sm" onclick="editRequest('${r.id}')">✏️</button>`:''}
+        <button class="btn btn-d btn-sm" onclick="deleteRequest('${r.id}')">🗑</button>
+      </div></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="9" class="empty">Aucune demande de service. Remplissez le spécimen ci-dessus.</td></tr>';
+}
+
+/* ============================ RENDU GLOBAL ============================ */
+/* (ancienne définition de renderAll supprimée — voir la définition complète plus bas) */
+
+function fillVehSelects(){
+  const opts=DB.vehicles.map(v=>`<option value="${v.id}">${v.plate}${v.brand?' — '+v.brand:''}${v.model?' '+v.model:''}</option>`).join('');
+  const ds=document.getElementById('dailyVeh');
+  const cur=ds.value; ds.innerHTML=opts||'<option value="">— aucun véhicule —</option>';
+  if(cur&&DB.vehicles.some(v=>v.id===cur)) ds.value=cur;
+  const ts=document.getElementById('taskVeh'); const curt=ts.value; ts.innerHTML=opts; if(curt) ts.value=curt;
+  const ps=document.getElementById('presetVeh'); const curp=ps.value; ps.innerHTML=opts; if(curp&&DB.vehicles.some(v=>v.id===curp)) ps.value=curp;
+  const cs=document.getElementById('cstrVeh'); const curc=cs.value; cs.innerHTML=opts; if(curc&&DB.vehicles.some(v=>v.id===curc)) cs.value=curc;
+  const us=document.getElementById('suitesVeh'); const curu=us.value; us.innerHTML=opts; if(curu&&DB.vehicles.some(v=>v.id===curu)) us.value=curu;
+  const rs=document.getElementById('reqVeh'); if(rs){ const curr=rs.value; rs.innerHTML=opts||'<option value="">— aucun véhicule —</option>'; if(curr&&DB.vehicles.some(v=>v.id===curr)) rs.value=curr; }
+  const iv=document.getElementById('initVeh2'); if(iv){ const curi=iv.value; iv.innerHTML=opts||'<option value="">— aucun véhicule —</option>'; if(curi&&DB.vehicles.some(v=>v.id===curi)) iv.value=curi; }
+  document.getElementById('vehCount').textContent=DB.vehicles.length;
+  document.getElementById('taskCount').textContent=visibleTasks().length;
+  fillReqTasks();
+}
+
+function dailyBadge(vehId){
+  const d=lastDailyFor(vehId);
+  if(!d||d.date<weekMonday()) return '<span class="badge b-warn">Non pointé cette semaine</span>';
+  return `<span class="badge b-ok">Pointé le ${fmtD(d.date)}</span>`;
+}
+
+function renderStats(){
+  const nVeh=DB.vehicles.length;
+  const monday=weekMonday();
+  const nDoneWeek=DB.vehicles.filter(v=>{const d=lastDailyFor(v.id);return d&&d.date>=monday;}).length;
+  const nMissWeek=nVeh-nDoneWeek;
+  const due=[].concat(...DB.vehicles.map(v=>effectiveTasks(v.id))).map(t=>taskDue(t)).filter(Boolean);
+  const nOverdue=due.filter(d=>d.status==='overdue').length;
+  const nSoon=due.filter(d=>d.status==='soon').length;
+  const nReq=(DB.requests||[]).filter(r=>r.status==='new'||r.status==='planned').length;
+  document.getElementById('stats').innerHTML=`
+    <div class="stat"><div class="num">${nVeh}</div><div class="lbl">Machines au parc</div></div>
+    <div class="stat ok"><div class="num">${nDoneWeek}</div><div class="lbl">Machines pointées cette semaine</div></div>
+    <div class="stat warn"><div class="num">${nMissWeek}</div><div class="lbl">Machines non pointées cette semaine</div></div>
+    <div class="stat bad"><div class="num">${nOverdue}</div><div class="lbl">Gammes en retard</div></div>
+    <div class="stat warn"><div class="num">${nSoon}</div><div class="lbl">Gammes à échéance proche</div></div>
+    <div class="stat ${nReq?'warn':''}"><div class="num">${nReq}</div><div class="lbl">Demandes de service en attente</div></div>`;
+}
+
+function renderAlerts(){
+  const list=[];
+  DB.vehicles.forEach(v=>{
+    const d=lastDailyFor(v.id);
+    if(!d||d.date<weekMonday()) list.push({lvl:'warn',txt:`<b>${v.plate}</b> : pointage hebdomadaire non encore fait cette semaine (échéance : dimanche ${fmtD(weekSunday())}).`});
+  });
+  DB.vehicles.forEach(v=>{
+    effectiveTasks(v.id).forEach(t=>{
+      const d=taskDue(t); if(!d) return;
+      if(d.status==='overdue') list.push({lvl:'bad',txt:`<b>${v.plate}</b> — gamme « ${t.name} » <b>en retard</b> (échéance : ${d.dueLabel})`});
+      else if(d.status==='soon') list.push({lvl:'warn',txt:`<b>${v.plate}</b> — gamme « ${t.name} » bientôt due (${d.dueLabel})`});
+    });
+  });
+  (DB.requests||[]).filter(r=>r.status==='new'||r.status==='planned').forEach(r=>{
+    const v=getVeh(r.vehId);
+    list.push({lvl:r.priority==='Urgente'?'bad':'info',txt:`<b>${v?v.plate:'?'}</b> — demande de service ${r.status==='planned'?'planifiée':'en attente'} : « ${r.label} » (demandeur : ${r.by||'—'}${r.wantDate?', souhaitée le '+fmtD(r.wantDate):''})`});
+  });
+  document.getElementById('alerts').innerHTML=list.length?list.map(a=>`<div class="alert-item alert-${a.lvl}">${({bad:'🔴',warn:'🟠',info:'🔵'})[a.lvl]||'🔴'} <span>${a.txt}</span></div>`).join('')
+    :'<div class="empty">✔ Aucune alerte — tout est à jour.</div>';
+}
+
+function renderFleet(){
+  const flt=document.getElementById('vehUnitFilter')?.value||'';
+  document.getElementById('fleetState').innerHTML=DB.vehicles.filter(v=>!flt||v.unitId===flt).map(v=>{
+    const dues=effectiveTasks(v.id).map(t=>({t,d:taskDue(t)})).filter(x=>x.d);
+    const worst=dues.reduce((acc,x)=>{ if(x.d.status==='overdue')return 'bad'; if(x.d.status==='soon'&&acc!=='bad')return 'warn'; return acc; },'');
+    const next=dues.sort((a,b)=> (a.d.status==='overdue'?-1:1)-(b.d.status==='overdue'?-1:1))[0];
+    return `<tr>
+      <td><div class="veh-mini"><div class="veh-icon">🚙</div><div><b>${v.plate}</b>${v.unitId&&getUnit(v.unitId)?' <span class="badge b-info" style="font-size:.68rem">'+esc(getUnit(v.unitId).code)+'</span>':''}<br><span class="muted">${v.brand||''} ${v.model||''}</span></div></div></td>
+      <td>${v.km? v.km.toLocaleString('fr-FR')+' km':'—'}</td>
+      <td>${v.hours? v.hours.toLocaleString('fr-FR')+' h':'—'}</td>
+      <td>${dailyBadge(v.id)}</td>
+      <td>${next? next.t.name+'<br><span class="muted">'+next.d.dueLabel+'</span>':'<span class="muted">aucune gamme</span>'}</td>
+      <td>${worst?'<span class="badge '+(worst==='bad'?'b-bad':'b-warn')+'">'+(worst==='bad'?'Retard':'Bientôt due')+'</span>':'<span class="badge b-ok">À jour</span>'}</td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="6" class="empty">Aucune machine. Ajoutez-en dans l\'onglet « Machines ».</td></tr>';
+}
+
+function renderVehicles(){
+  const flt=document.getElementById('vehUnitFilter')?.value||'';
+  document.getElementById('vehTable').innerHTML=DB.vehicles.filter(v=>!flt||v.unitId===flt).map(v=>`
+    <tr>
+      <td><div class="veh-mini"><div class="veh-icon">🚙</div><div><b>${v.plate}</b>${v.unitId&&getUnit(v.unitId)?' <span class="badge b-info" style="font-size:.68rem">'+esc(getUnit(v.unitId).code)+'</span>':''}<br><span class="muted">${v.brand||''} ${v.model||''}</span></div></div></td>
+      <td>${v.type||'—'}</td>
+      <td>${v.km?v.km.toLocaleString('fr-FR'):'—'}</td>
+      <td>${v.hours?v.hours.toLocaleString('fr-FR'):'—'}</td>
+      <td>${v.driver||'—'}</td>
+      <td>${dailyBadge(v.id)}</td>
+      <td class="no-print"><div class="row-actions">
+        <button class="btn btn-s btn-sm" onclick="editVehicle('${v.id}')">✏️</button>
+        <button class="btn btn-d btn-sm" onclick="deleteVehicle('${v.id}')">🗑</button>
+      </div></td>
+    </tr>`).join('')||'<tr><td colspan="7" class="empty">Aucune machine enregistrée.</td></tr>';
+}
+
+function renderDailyRecent(){
+  const rows=DB.daily.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,25);
+  document.getElementById('dailyRecent').innerHTML=rows.map(d=>{
+    const v=getVeh(d.vehId);
+    return `<tr>
+      <td>${fmtD(d.date)}</td><td><b>${v?v.plate:'?'}</b></td>
+      <td>${d.km?d.km.toLocaleString('fr-FR')+' km':'—'}</td>
+      <td>${d.hours?d.hours+' h':'—'}</td>
+      <td>${d.notes||Object.values(d.observations||{}).join(' · ')||'—'}</td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="5" class="empty">Aucun pointage enregistré.</td></tr>';
+}
+
+function taskRow(t){
+  const v=getVeh(t.vehId); const d=taskDue(t);
+  const badge=d.status==='overdue'?'<span class="badge b-bad">En retard</span>':d.status==='soon'?'<span class="badge b-warn">Échéance proche</span>':'<span class="badge b-ok">À jour</span>';
+  const per=t.key==='CYCLE'?'10 000 km (cycle)':(t.key&&CYCLE.includes(t.key)?('Grille 10 000 km — tour(s) '+CYCLE.map((k,i)=>k===t.key?i+1:null).filter(Boolean).join(', ')):{monthly:'Mensuelle ('+t.interval+' mois)',km:'Tous les '+(t.interval||1).toLocaleString('fr-FR')+' km',hours:'Toutes les '+(t.interval||1)+' h'}[t.periodType]);
+  return `<tr>
+      <td><b>${v?v.plate:'?'}</b></td>
+      <td>${t.name}${t.preventive===false?' <span class="badge b-warn">Correctif</span>':' <span class="badge b-ok">Préventif</span>'}${t.ops&&t.ops.length?'<br><span class="muted">'+t.ops.length+' opération(s)</span>':''}</td>
+      <td>${(()=>{const k=taskKey(t); if(!k) return '<span class="muted">—</span>'; if(t.key==='CYCLE'){ const nx=nextCycle(t.vehId); return '<span class="badge b-info" title="Contenu de la gamme à ce tour du cycle">▶ Gamme '+nx.key+' — cycle 10 000 km</span>'; } const nx=nextCycle(t.vehId); return k===nx.key?'<span class="badge b-info" title="Gamme attendue à cette position du cycle">▶ Gamme '+k+'</span>':'<span class="badge b-ok">Gamme '+k+'</span>';})()}</td>
+      <td>${per}</td>
+      <td>${fmtD(t.lastDate)}</td>
+      <td>${d.dueLabel}</td>
+      <td><div class="progress"><i class="${d.status==='overdue'?'bad':d.status==='soon'?'warn':''}" style="width:${taskPct(t)}%"></i></div></td>
+      <td>${badge}</td>
+      <td class="no-print"><div class="row-actions">
+        <button class="btn btn-p btn-sm" onclick="openDone('${t.id}')">✔ Fait</button>
+        <button class="btn btn-s btn-sm" onclick="openOps('${t.id}')" title="Modifier le contenu de la gamme">📝 Contenu</button>
+        <button class="btn btn-s btn-sm" onclick="editTask('${t.id}')">✏️</button>
+        <button class="btn btn-d btn-sm" onclick="deleteTask('${t.id}')">🗑</button>
+      </div></td>
+    </tr>`;
+}
+function visibleTasks(){
+  /* Masque les gammes C·D·E·F séparées quand la machine possède la gamme de cycle 10 000 km
+     (elles restent dans les données mais ne s'affichent plus ni ne comptent dans les échéances) */
+  return DB.tasks.filter(t=>{
+    const cyc=DB.tasks.find(x=>x.vehId===t.vehId&&x.key==='CYCLE');
+    if(cyc&&t.key!=='CYCLE'&&t.periodType==='km'&&t.key&&CYCLE.includes(t.key)) return false;
+    return true;
+  });
+}
+function renderTasks(){
+  const rows=visibleTasks();
+  document.getElementById('taskTable').innerHTML=rows.map(taskRow).join('')||'<tr><td colspan="9" class="empty">Aucune gamme de maintenance. Créez-en une ci-dessus.</td></tr>';
+}
+function renderPreventive(){
+  const list=visibleTasks().filter(t=>t.preventive!==false).sort((a,b)=>((b.key==='CYCLE')?1:0)-((a.key==='CYCLE')?1:0));
+  const due=list.map(t=>taskDue(t)).filter(Boolean);
+  const nOver=due.filter(d=>d.status==='overdue').length;
+  const nSoon=due.filter(d=>d.status==='soon').length;
+  document.getElementById('prevCount').textContent=list.length;
+  document.getElementById('prevStats').innerHTML=`
+    <div class="stat ok"><div class="num">${list.length-nOver-nSoon}</div><div class="lbl">Gammes préventives à jour</div></div>
+    <div class="stat warn"><div class="num">${nSoon}</div><div class="lbl">À échéance proche</div></div>
+    <div class="stat bad"><div class="num">${nOver}</div><div class="lbl">En retard</div></div>
+    <div class="stat"><div class="num">${list.length}</div><div class="lbl">Total gammes préventives</div></div>`;
+  document.getElementById('prevTable').innerHTML=list.map(taskRow).join('')||'<tr><td colspan="9" class="empty">Aucune gamme préventive. Ajoutez des gammes dans l\'onglet « Documentation ».</td></tr>';
+}
+/* ============================ VIDANGES — KM RESTANTS (planning préventif) ============================
+   Code couleur : > 2000 km → vert · 1000–2000 km → orange · ≤ 1000 km (ou dépassée) → rouge */
+function renderVidange(){
+  const el=document.getElementById('vidangeTable'); if(!el) return;
+  const rows=DB.vehicles.map(v=>{
+    const t=(effectiveTasks(v.id)||[]).find(t=>t.periodType==='km'&&(/vidange/i.test(t.name||'')||t.key==='CYCLE'));
+    if(!t) return `<tr><td><b>${v.plate}</b></td><td>${(v.km||0).toLocaleString('fr-FR')} km</td><td colspan="4" class="muted">Aucune gamme de vidange (km) planifiée pour cette machine</td><td class="no-print"></td></tr>`;
+    const d=taskDue(t);
+    const dueKm=(t.lastKm||0)+(t.interval||1);
+    const rem=Math.round(d.remaining);
+    let remTxt,etat;
+    if(rem<0){
+      remTxt=`<span class="badge b-bad">Dépassée de ${Math.abs(rem).toLocaleString('fr-FR')} km</span>`;
+      etat='<span class="badge b-bad">En retard</span>';
+    }else if(rem<=1000){
+      remTxt=`<span class="badge b-bad">${rem.toLocaleString('fr-FR')} km</span>`;
+      etat='<span class="badge b-bad">🔴 Urgent — vidange imminente</span>';
+    }else if(rem<=2000){
+      remTxt=`<span class="badge b-orange">${rem.toLocaleString('fr-FR')} km</span>`;
+      etat='<span class="badge b-orange">🟠 Échéance proche</span>';
+    }else{
+      remTxt=`<span class="badge b-ok">${rem.toLocaleString('fr-FR')} km</span>`;
+      etat='<span class="badge b-ok">À jour</span>';
+    }
+    return `<tr>
+      <td><b>${v.plate}</b></td>
+      <td>${(v.km||0).toLocaleString('fr-FR')} km</td>
+      <td>${esc(t.name)}</td>
+      <td>${dueKm.toLocaleString('fr-FR')} km</td>
+      <td>${remTxt}</td>
+      <td>${etat}</td>
+      <td class="no-print"><button class="btn btn-p btn-sm" onclick="openDone('${t.id}')">✔ Exécuter</button></td>
+    </tr>`;
+  }).join('');
+  el.innerHTML=rows||'<tr><td colspan="7" class="empty">Aucune machine enregistrée. Ajoutez des machines dans l\'onglet « Machines ».</td></tr>';
+}
+function renderPrevExec(){
+  const list=[].concat(...DB.vehicles.map(v=>effectiveTasks(v.id)))
+    .filter(t=>t.preventive!==false)
+    .map(t=>({t,d:taskDue(t)}))
+    .filter(x=>x.d&&(x.d.status==='overdue'||x.d.status==='soon'))
+    .sort((a,b)=>(a.d.status==='overdue'?0:1)-(b.d.status==='overdue'?0:1));
+  document.getElementById('exCount').textContent=list.length;
+  document.getElementById('exTable').innerHTML=list.map(x=>{
+    const v=getVeh(x.t.vehId);
+    return `<tr>
+      <td><b>${v?v.plate:'?'}</b></td>
+      <td>${x.t.name}</td>
+      <td>${x.d.status==='overdue'?'<span class="badge b-bad">En retard</span>':'<span class="badge b-warn">Échéance proche</span>'}</td>
+      <td>${x.d.dueLabel}</td>
+      <td><span class="muted">${(x.t.ops||[]).slice(0,3).join(' · ')}${(x.t.ops||[]).length>3?'…':''}</span></td>
+      <td class="no-print"><button class="btn btn-p btn-sm" onclick="openDone('${x.t.id}')">✔ Exécuter</button></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="6" class="empty">✔ Rien à exécuter pour le moment — toutes les gammes préventives sont à jour.</td></tr>';
+  const hist=DB.history.filter(h=>h.type==='maintenance').slice(0,15);
+  document.getElementById('exHist').innerHTML=hist.map(h=>{
+    const v=getVeh(h.vehId);
+    return `<tr>
+      <td>${fmtD(h.date)}</td>
+      <td><b>${v?v.plate:'?'}</b></td>
+      <td>${h.label}${h.notes?'<br><span class="muted">'+h.notes+'</span>':''}</td>
+      <td>${h.km?h.km.toLocaleString('fr-FR')+' km':''} ${h.hours?h.hours+' h':''}</td>
+      <td>${h.cost?h.cost+' €':'—'}</td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="5" class="empty">Aucune exécution enregistrée pour le moment.</td></tr>';
+  document.getElementById('cycleTable').innerHTML=DB.vehicles.map(v=>{
+    const nx=nextCycle(v.id);
+    const task=DB.tasks.find(t=>t.vehId===v.id&&t.key==='CYCLE')||DB.tasks.find(t=>t.vehId===v.id&&taskKey(t)===nx.key);
+    const d=task?taskDue(task):null;
+    return `<tr>
+      <td><b>${v.plate}</b></td>
+      <td><span class="badge b-info">Gamme ${nx.key}</span> — position ${nx.idx+1}/8 du cycle</td>
+      <td>${(task&&task.key==='CYCLE')?'10 000 km (cycle)':(nx.g?nx.g.interval.toLocaleString('fr-FR')+' km':'—')}</td>
+      <td>${task&&d?d.dueLabel:'<span class="muted">gamme non planifiée — ajoutez-la dans Documentation</span>'}</td>
+      <td class="no-print"><div class="row-actions">
+        ${task?`<button class="btn btn-p btn-sm" onclick="openDone('${task.id}')">✔ Exécuter</button>`:''}
+        <button class="btn btn-d btn-sm" onclick="undoLastDone('${v.id}')" title="Annule la dernière exécution : le cycle recule d'une position et l'entrée d'historique est supprimée">↩ Annuler la dernière exécution</button>
+        <select onchange="setCyclePos('${v.id}',this.value);this.value='';" title="Forcer la prochaine gamme du cycle (la fiche d'entretien suivra)">
+          <option value="">↺ Régler le cycle…</option>
+          <option value="C">Prochaine : Gamme C</option>
+          <option value="D">Prochaine : Gamme D</option>
+          <option value="E">Prochaine : Gamme E</option>
+          <option value="F">Prochaine : Gamme F</option>
+        </select>
+      </div></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="5" class="empty">Aucune machine au parc.</td></tr>';
+}
+
+function renderHistory(){
+  document.getElementById('histTable').innerHTML=DB.history.map(h=>{
+    const v=getVeh(h.vehId);
+    const type=h.type==='daily'?'<span class="badge b-info">Pointage hebdomadaire</span>':h.type==='init'?'<span class="badge b-warn">⚙️ Point de départ</span>':'<span class="badge b-ok">Maintenance</span>';
+    const gamme=h.taskName?'<b>'+esc(h.taskName)+'</b>'+(h.label?'<br><span class="muted">'+esc(h.label)+'</span>':''):esc(h.label);
+    return `<tr>
+      <td>${fmtD(h.date)}</td><td>${type}</td><td><b>${v?v.plate:'?'}</b></td><td>${gamme}${h.cost?'<br><span class="muted">Coût : '+h.cost+' €</span>':''}</td>
+      <td>${h.km?h.km.toLocaleString('fr-FR')+' km':''} ${h.hours?h.hours+' h':''}</td>
+      <td class="no-print"><button class="btn btn-d btn-sm" onclick="delHist('${h.id}')">🗑</button></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="6" class="empty">Aucune intervention enregistrée.</td></tr>';
+}
+function delHist(id){ DB.history=DB.history.filter(h=>h.id!==id); save(); renderAll(); }
+
+/* ============================ GAMMES PRÉDÉFINIES ============================ */
+const PRESETS=[
+  {name:'Vidange moteur + filtre à huile', periodType:'km', interval:10000,
+   ops:['Vidange huile moteur','Remplacement filtre à huile','Contrôle filtre à air','Contrôle niveau liquide de refroidissement']},
+  {name:'Révision 10 000 km', periodType:'km', interval:10000,
+   ops:['Contrôle plaquettes & disques de frein','Contrôle pneus & pressions','Contrôle éclairage complet','Recherche de fuites','Graissage & serrages']},
+  {name:'Pneumatiques & géométrie', periodType:'km', interval:10000,
+   ops:['Rotation / permutation des pneus','Contrôle usure & pression','Contrôle géométrie si usure anormale']},
+  {name:'Vidange 250 h', periodType:'hours', interval:250,
+   ops:['Vidange huile moteur','Remplacement filtre à huile','Nettoyage / remplacement filtre à air','Contrôle niveaux']},
+  {name:'Graissage complet 250 h', periodType:'hours', interval:250,
+   ops:['Graissage de tous les points de lubrification','Contrôle flexibles & raccords hydrauliques','Contrôle niveaux (huile, hydraulique, refroidissement)']},
+  {name:'Contrôle transmissions & châssis 250 h', periodType:'hours', interval:250,
+   ops:['Contrôle transmission / boîte','Contrôle châssis, fixations & boulonnerie','Contrôle jeu de direction','Contrôle système de freinage']}
+];
+function presetPerLabel(p){ return p.periodType==='km' ? 'Tous les 10 000 km' : 'Toutes les 250 h'; }
+function renderPresets(){
+  document.getElementById('presetTable').innerHTML=PRESETS.map((p,i)=>`
+    <tr>
+      <td><b>${p.name}</b></td>
+      <td><span class="badge ${p.periodType==='km'?'b-info':'b-ok'}">${presetPerLabel(p)}</span></td>
+      <td><span class="muted">${p.ops.join(' · ')}</span></td>
+      <td class="no-print"><button class="btn btn-p btn-sm" onclick="addPreset(${i})">＋ Ajouter au véhicule</button></td>
+    </tr>`).join('');
+}
+function addPreset(i){
+  const vid=document.getElementById('presetVeh').value;
+  if(!vid||!getVeh(vid)){ alert("Ajoutez d'abord une machine dans l'onglet « Machines »."); return; }
+  const v=getVeh(vid), p=PRESETS[i];
+  DB.tasks.push({id:uid(),vehId:vid,name:p.name,periodType:p.periodType,interval:p.interval,
+    lastDate:today(),lastKm:p.periodType==='km'?(v.km||0):null,lastHours:p.periodType==='hours'?(v.hours||0):null,
+    duration:null,ops:[...p.ops]});
+  save(); renderAll(); toast('Gamme « '+p.name+' » ajoutée à '+v.plate+' ✔');
+}
+
+/* Synchronisation : le nom de la gamme de cycle reflète TOUJOURS la position du cycle (source unique de vérité) */
+function syncCycleTasks(){
+  DB.vehicles.forEach(v=>{
+    /* suppression des doublons de gamme de cycle (on garde la première) */
+    const list=DB.tasks.filter(t=>t.vehId===v.id&&t.key==='CYCLE');
+    if(list.length>1){ DB.tasks=DB.tasks.filter(t=>!(t.vehId===v.id&&t.key==='CYCLE')||t.id===list[0].id); }
+    const cyc=DB.tasks.find(t=>t.vehId===v.id&&t.key==='CYCLE');
+    if(!cyc) return;
+    const nx=nextCycle(v.id);
+    const expected='Gamme '+nx.key+' (10 000 km) — '+v.plate;
+    if(cyc.name!==expected) cyc.name=expected;
+  });
+}
+function setCyclePos(vehId,key){
+  if(!key) return;
+  DB.cycles[vehId]=DB.cycles[vehId]||{idx:0};
+  DB.cycles[vehId].idx=CYCLE.indexOf(key);
+  const v=getVeh(vehId);
+  const cyc=DB.tasks.find(t=>t.vehId===vehId&&t.key==='CYCLE');
+  if(cyc&&v) cyc.name='Gamme '+key+' (10 000 km) — '+v.plate;
+  save(); renderAll(); toast('Cycle réglé — prochaine gamme : '+key+' (10 000 km)');
+}
+function undoLastDone(vehId){
+  const v=getVeh(vehId); if(!v) return;
+  const cyc=DB.tasks.find(t=>t.vehId===vehId&&t.key==='CYCLE');
+  if(!cyc){ toast('Aucune gamme de cycle pour cette machine'); return; }
+  const h=DB.history.find(x=>x.type==='maintenance'&&x.vehId===vehId);
+  if(!h){ toast('Aucune exécution à annuler pour cette machine'); return; }
+  if(!confirm('Annuler la dernière exécution ?\n\nDate : '+fmtD(h.date)+'\n"'+h.label+'"\n\nLe cycle recule d\'une position et l\'entrée d\'historique est supprimée.')) return;
+  DB.history=DB.history.filter(x=>x.id!==h.id);
+  const st=DB.cycles[vehId]=DB.cycles[vehId]||{idx:0};
+  st.idx=(st.idx-1+CYCLE.length)%CYCLE.length;
+  /* restauration du compteur : on remet la dernière réalisation 10 000 km en arrière */
+  if(h.km&&cyc.periodType==='km'){ cyc.lastKm=Math.max(0,(h.km-10000)); }
+  if(h.hours&&cyc.periodType==='hours'){ cyc.lastHours=Math.max(0,(h.hours-250)); }
+  const nx=nextCycle(vehId);
+  cyc.name='Gamme '+nx.key+' (10 000 km) — '+v.plate;
+  save(); renderAll(); toast('↩ Exécution annulée — prochaine gamme du cycle : '+nx.key);
+}
+function renderAll(){ syncCycleTasks(); renderUnits(); renderFiches(); renderStats(); renderAlerts(); renderFleet(); renderVehicles(); renderDaily(); renderDailyRecent(); renderTasks(); renderPreventive(); renderPrevExec(); renderRequests(); renderHistory(); renderPresets(); renderSuites(); renderConstructor(); fillVehSelects(); renderMenuCounts(); renderVidange(); renderGammeContent(); renderSynth(); }
+
+/* ============================ SYNTHÈSE MENSUELLE DES ENTRETIENS ============================ */
+function renderSynth(){
+  const sel=document.getElementById('synthYear'); if(!sel) return;
+  const cur=sel.value||String(new Date().getFullYear());
+  const years=[...new Set(DB.history.filter(h=>h.type==='maintenance').map(h=>(h.date||'').slice(0,4)))].filter(Boolean).sort().reverse();
+  if(!years.includes(cur)) years.unshift(cur);
+  sel.innerHTML=years.map(y=>`<option${y===cur?' selected':''}>${y}</option>`).join('');
+  const msel=document.getElementById('synthMonth');
+  const mcur=msel.value||'';
+  msel.innerHTML='<option value="">— Toute l\'année —</option>'+MOIS.map((m,i)=>`<option value="${i+1}"${String(i+1)===mcur?' selected':''}>${m}</option>`).join('');
+  const year=sel.value;
+  document.getElementById('synthTitle').textContent=year;
+  const list=DB.history.filter(h=>h.type==='maintenance'&&(h.date||'').startsWith(year+'-'));
+  const byMonth=Array.from({length:12},()=>[]);
+  list.forEach(h=>{ const m=+((h.date||'').slice(5,7)); if(m>=1&&m<=12) byMonth[m-1].push(h); });
+  document.getElementById('synthStats').innerHTML=`
+    <div class="stat"><div class="num">${list.length}</div><div class="lbl">Entretiens en ${year}</div></div>
+    <div class="stat ok"><div class="num">${list.reduce((s,h)=>s+(h.cost||0),0).toLocaleString('fr-FR')} DA</div><div class="lbl">Coût total de l'année</div></div>
+    <div class="stat warn"><div class="num">${byMonth.reduce((a,b)=>b.length>a.length?b:a,byMonth[0]).length}</div><div class="lbl">Mois le plus chargé</div></div>
+    <div class="stat"><div class="num">${byMonth.filter(b=>b.length).length}/12</div><div class="lbl">Mois avec entretiens</div></div>`;
+  document.getElementById('synthTable').innerHTML=byMonth.map((b,i)=>`
+    <tr>
+      <td><b>${MOIS[i]}</b></td>
+      <td>${b.length?b.length:'<span class="muted">—</span>'}</td>
+      <td><span class="muted">${b.length?[...new Set(b.map(h=>{const v=getVeh(h.vehId);return v?v.plate:'?';}))].join(', '):'—'}</span></td>
+      <td>${b.length?b.reduce((s,h)=>s+(h.cost||0),0).toLocaleString('fr-FR')+' DA':'<span class="muted">—</span>'}</td>
+      <td class="no-print">${b.length?`<button class="btn btn-s btn-sm" onclick="viewSynthMonth(${i+1})">👁 Voir le détail</button>`:'<span class="muted">—</span>'}</td>
+    </tr>`).join('');
+  renderSynthMonth();
+}
+function viewSynthMonth(m){
+  document.getElementById('synthMonth').value=String(m);
+  renderSynthMonth();
+  document.getElementById('synthMonthTitle').scrollIntoView({behavior:'smooth'});
+}
+function renderSynthMonth(){
+  const msel=document.getElementById('synthMonth'); if(!msel||!msel.value) { if(msel) msel.value=''; }
+  const m=msel?+msel.value:0;
+  const year=document.getElementById('synthYear')?document.getElementById('synthYear').value:String(new Date().getFullYear());
+  const titre=m?('📅 Détail — '+MOIS[m-1]+' '+year):'📅 Détail des entretiens';
+  document.getElementById('synthMonthTitle').textContent=titre;
+  let list=DB.history.filter(h=>h.type==='maintenance'&&(h.date||'').startsWith(year+'-'));
+  if(m) list=list.filter(h=>+((h.date||'').slice(5,7))===m);
+  list.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  document.getElementById('synthDetail').innerHTML=list.map(h=>{
+    const v=getVeh(h.vehId);
+    return `<tr>
+      <td>${fmtD(h.date)}</td>
+      <td><b>${v?v.plate:'?'}</b></td>
+      <td>${h.label}${h.taskName&&h.label!==h.taskName?'<br><span class="muted">'+esc(h.taskName)+'</span>':''}</td>
+      <td>${h.km?h.km.toLocaleString('fr-FR')+' km':''} ${h.hours?h.hours+' h':''}</td>
+      <td>${h.cost?h.cost.toLocaleString('fr-FR')+' DA':'—'}</td>
+      <td><span class="muted">${esc(h.notes||'')}</span></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="6" class="empty">Aucun entretien enregistré pour cette période.</td></tr>';
+}
+
+/* ============================ CONTENU DES GAMMES — remplissage manuel + validation ============================ */
+let gammeEditKey=null;
+function renderGammeContent(){
+  const el=document.getElementById('gammeContentTable'); if(!el) return;
+  el.innerHTML=GAMMES_SUITES.map(g=>`
+    <tr>
+      <td><span class="badge b-info">Gamme ${g.key}</span></td>
+      <td><b>${g.name.replace('Gamme '+g.key+' — ','')}</b></td>
+      <td>${suitePerLabel(g)}</td>
+      <td><span class="muted">${gammeOps(g.key).join(' · ')}</span></td>
+      <td class="no-print"><button class="btn btn-p btn-sm" onclick="editGammeContent('${g.key}')">✏️ Remplir / Modifier</button></td>
+    </tr>`).join('')||'<tr><td colspan="5" class="empty">—</td></tr>';
+}
+function editGammeContent(k){
+  const g=suiteByKey(k); if(!g) return;
+  gammeEditKey=k;
+  document.getElementById('gOpsTitle').textContent='✏️ Gamme '+k+' — '+g.name.replace('Gamme '+k+' — ','')+' — remplissez puis validez';
+  document.getElementById('gOpsText').value=gammeOps(k).join('\n');
+  document.getElementById('gOpsDialog').showModal();
+}
+function saveGammeOps(e){
+  e.preventDefault();
+  if(!gammeEditKey) return false;
+  const k=gammeEditKey;
+  const ops=document.getElementById('gOpsText').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  DB.gammeOps=DB.gammeOps||{};
+  DB.gammeOps[k]=ops;
+  /* applique immédiatement aux gammes existantes des machines (y compris la gamme de cycle si c'est la prochaine attendue) */
+  DB.tasks.forEach(t=>{
+    if(taskKey(t)===k) t.ops=[...ops];
+    else if(t.key==='CYCLE'&&nextCycle(t.vehId).key===k) t.ops=[...ops];
+  });
+  save(); document.getElementById('gOpsDialog').close(); renderAll();
+  toast('✅ Contenu de la gamme '+k+' validé ✔ ('+ops.length+' opération(s))');
+  return false;
+}
+
+/* ============================ MENU EN CARREAUX — compteurs ============================ */
+function renderMenuCounts(){
+  const ex=document.getElementById('mCntExec');
+  if(ex){ const n=(DB.tasks||[]).filter(t=>getVeh(t.vehId)&&['overdue','soon'].includes((taskDue(t)||{}).status)).length; ex.textContent=n; ex.style.display=n?'':'none'; }
+  const rq=document.getElementById('mCntReq');
+  if(rq){ const n=(DB.requests||[]).filter(r=>r.status==='new').length; rq.textContent=n; rq.style.display=n?'':'none'; }
+}
+
+/* ============================ GAMMES SUCCESSIVES A · C · D · E · F ============================ */
+const GAMMES_SUITES=[
+  {key:'A', name:'Gamme A — Contrôle rapide', periodType:'km', interval:1000,
+   ops:['Contrôle niveaux (huile, refroidissement, frein)','Contrôle fuites sous la machine','Contrôle pneus & pression','Contrôle éclairage & signalisation']},
+  {key:'C', name:'Gamme C — Entretien intermédiaire', periodType:'km', interval:10000,
+   ops:['Tous les éléments de la Gamme A','Vidange huile moteur','Remplacement filtre à huile','Contrôle filtre à air','Graissage général','Contrôle freins & jeux']},
+  {key:'D', name:'Gamme D — Entretien renforcé', periodType:'km', interval:20000,
+   ops:['Tous les éléments de la Gamme C','Remplacement filtre à air','Contrôle plaquettes & disques de frein','Contrôle suspension & direction','Contrôle échappement & fixations']},
+  {key:'E', name:'Gamme E — Entretien majeur', periodType:'km', interval:30000,
+   ops:['Tous les éléments de la Gamme D','Vidange boîte de vitesses / pont si préconisé','Remplacement liquide de frein','Contrôle courroies & galets','Contrôle système d\'alimentation & injecteurs']},
+  {key:'F', name:'Gamme F — Grande révision', periodType:'km', interval:60000,
+   ops:['Tous les éléments de la Gamme E','Remplacement courroie de distribution si applicable','Remplacement liquide de refroidissement','Contrôle injecteurs & turbo','Contrôle châssis & boulonnerie','Essai routier complet']}
+];
+/* ============================ CYCLE DES GAMMES C-D-C-E-C-D-C-F ============================ */
+const CYCLE=['C','D','C','E','C','D','C','F'];
+function taskKey(t){ if(t.key) return t.key; const m=(t.name||'').match(/Gamme ([A-F])\b/); return m?m[1]:null; }
+function suiteByKey(k){ return GAMMES_SUITES.find(g=>g.key===k); }
+function nextCycle(vehId){
+  const st=DB.cycles[vehId]||{idx:0};
+  const k=CYCLE[st.idx%CYCLE.length];
+  return {idx:st.idx%CYCLE.length,key:k,g:suiteByKey(k)};
+}
+function resetCycle(vehId){
+  DB.cycles[vehId]={idx:0};
+  const v=getVeh(vehId);
+  const cyc=DB.tasks.find(t=>t.vehId===vehId&&t.key==='CYCLE');
+  if(cyc&&v) cyc.name='Gamme C (10 000 km) — '+v.plate;
+  save(); renderAll(); toast('Cycle remis au début — prochaine gamme : C (10 000 km)');
+}
+function suitePerLabel(g){
+  if(g.key==='A') return 'Tous les 1 000 km (indépendante du cycle)';
+  const tours=CYCLE.map((k,i)=>k===g.key?i+1:null).filter(Boolean);
+  return 'Grille des 10 000 km — se déclenche au(x) tour(s) '+tours.join(', ')+' du cycle (1 tour = 10 000 km)';
+}
+function gammeOps(k){ const o=(DB.gammeOps||{})[k]; if(o&&o.length) return o; const g=suiteByKey(k); return g?g.ops:[]; }
+function renderSuites(){
+  document.getElementById('suitesTable').innerHTML=GAMMES_SUITES.map((g,i)=>`
+    <tr>
+      <td><span class="badge b-info">Gamme ${g.key}</span></td>
+      <td><b>${g.name.replace('Gamme '+g.key+' — ','')}</b></td>
+      <td>${suitePerLabel(g)}</td>
+      <td><span class="muted">${gammeOps(g.key).join(' · ')}</span></td>
+      <td class="no-print"><button class="btn btn-p btn-sm" onclick="addSuite(${i})">＋ Ajouter</button></td>
+    </tr>`).join('');
+}
+function addSuite(i){
+  const vid=document.getElementById('suitesVeh').value;
+  if(!vid||!getVeh(vid)){ alert("Ajoutez d'abord une machine dans l'onglet « Machines »."); return; }
+  const v=getVeh(vid), g=GAMMES_SUITES[i];
+  if(DB.tasks.some(t=>t.vehId===vid&&t.name==='Gamme '+g.key+' — '+v.plate)){ toast('⚠ Gamme '+g.key+' déjà présente pour '+v.plate); return; }
+  DB.tasks.push({id:uid(),vehId:vid,name:'Gamme '+g.key+' — '+v.plate,key:g.key,periodType:g.periodType,interval:g.interval,
+    lastDate:today(),lastKm:g.periodType==='km'?(v.km||0):null,lastHours:g.periodType==='hours'?(v.hours||0):null,
+    duration:null,ops:[...gammeOps(g.key)]});
+  save(); renderAll(); toast('Gamme '+g.key+' ajoutée à '+v.plate+' ✔ prochaine échéance à '+(((v.km||0)+g.interval)).toLocaleString('fr-FR')+' km');
+}
+function addAllSuites(){
+  const vid=document.getElementById('suitesVeh').value;
+  if(!vid||!getVeh(vid)){ alert("Ajoutez d'abord une machine dans l'onglet « Machines »."); return; }
+  const v=getVeh(vid);
+  if(DB.tasks.some(t=>t.vehId===vid&&t.key==='CYCLE')){ toast('⚠ La gamme de cycle 10 000 km existe déjà pour '+v.plate); return; }
+  const nx=nextCycle(vid);
+  const g=suiteByKey(nx.key);
+  DB.tasks.push({id:uid(),vehId:vid,name:'Gamme '+nx.key+' (10 000 km) — '+v.plate,key:'CYCLE',periodType:'km',interval:10000,
+    lastDate:today(),lastKm:v.km||0,lastHours:null,
+    duration:null,ops:[...gammeOps(nx.key)]});
+  save(); renderAll();
+  toast('✔ Gamme de cycle 10 000 km créée pour '+v.plate+' — prochaine : Gamme '+nx.key+' à '+((v.km||0)+10000).toLocaleString('fr-FR')+' km');
+}
+
+/* ============================ GAMMES DU CONSTRUCTEUR ============================ */
+const ENGINS=['Toyota','Linde','Still','Hyster','Yale','Caterpillar','Komatsu','JCB','Kubota','Yanmar','Fenwick','Manitou','Genie','Haulotte','Bobcat'];
+const MARQUES_ROUTE=['Renault','Iveco','Mercedes','Mercedes-Benz','Ford','Fiat','Peugeot','Citroën','Volkswagen','MAN','Volvo','Scania','DAF','Isuzu','Mitsubishi','Nissan','Dongfeng','Sinotruk'];
+const VIDANGE_ROUTE={'Renault':30000,'Iveco':30000,'Mercedes':25000,'Mercedes-Benz':25000,'Ford':30000,'Fiat':30000,'Peugeot':25000,'Citroën':25000,'Volkswagen':30000,'MAN':40000,'Volvo':40000,'Scania':40000,'DAF':40000,'Isuzu':20000,'Mitsubishi':20000,'Nissan':20000,'Dongfeng':20000,'Sinotruk':20000};
+function constructorGammes(marque){
+  if(ENGINS.includes(marque)){
+    return [
+      {name:'Vidange moteur + filtre à huile', periodType:'hours', interval:500, ops:['Vidange huile moteur','Remplacement filtre à huile','Contrôle filtre à air']},
+      {name:'Filtre hydraulique / transmission', periodType:'hours', interval:1000, ops:['Remplacement filtre hydraulique','Contrôle huile hydraulique','Nettoyage crépine / réservoir']},
+      {name:'Graissage & vérins de levage', periodType:'hours', interval:250, ops:['Graissage points de lubrification','Contrôle chaînes de levage & galets','Contrôle vérins & flexibles']},
+      {name:'Liquide de refroidissement', periodType:'monthly', interval:24, ops:['Remplacement liquide de refroidissement','Contrôle circuit & durites','Nettoyage radiateur']},
+      {name:'Freins & timon de direction', periodType:'hours', interval:1000, ops:['Contrôle plaquettes frein de service','Contrôle frein de parking','Contrôle jeu timon & articulations']},
+      {name:'Révision générale constructeur', periodType:'hours', interval:2000, ops:['Révision complète selon carnet','Contrôle mât & fourches','Essai de charge & fonctionnements','Contrôle coffre batterie / circuit électrique']}
+    ];
+  }
+  const vid=VIDANGE_ROUTE[marque]||30000;
+  return [
+    {name:'Vidange moteur + filtre à huile', periodType:'km', interval:vid, ops:['Vidange huile moteur (huile préconisée constructeur)','Remplacement filtre à huile','Remplacement joint de bouchon de vidange']},
+    {name:'Filtre à air + filtre habitacle', periodType:'km', interval:vid, ops:['Remplacement filtre à air','Remplacement filtre habitacle (habitacle / clim)']},
+    {name:'Contrôle freinage', periodType:'km', interval:20000, ops:['Contrôle plaquettes & disques','Contrôle tambours si équipé','Contrôle circuit de frein & durites','Contrôle frein de parking']},
+    {name:'Liquide de frein', periodType:'monthly', interval:24, ops:['Remplacement liquide de frein','Purge du circuit']},
+    {name:'Liquide de refroidissement', periodType:'monthly', interval:48, ops:['Remplacement liquide de refroidissement','Contrôle durites & colliers','Contrôle thermostat & radiateur']},
+    {name:'Huile boîte de vitesses / pont', periodType:'km', interval:100000, ops:['Vidange boîte de vitesses','Vidange pont / différentiel','Contrôle joints & fuites']},
+    {name:'Courroie de distribution', periodType:'km', interval:120000, ops:['Remplacement courroie de distribution','Remplacement galets & tendeur','Remplacement pompe à eau si préconisé']},
+    {name:'Grande révision constructeur', periodType:'km', interval:vid*2, ops:['Révision complète selon carnet d\'entretien','Contrôle suspension & directions','Contrôle éclairage & signalisation','Contrôle échappement & antipollution','Mise à jour carnet constructeur']}
+  ];
+}
+function cstrPerLabel(g){
+  if(g.periodType==='km') return 'Tous les '+g.interval.toLocaleString('fr-FR')+' km';
+  if(g.periodType==='hours') return 'Toutes les '+g.interval+' h';
+  return 'Tous les '+g.interval+' mois';
+}
+function renderConstructor(){
+  const vehSel=document.getElementById('cstrVeh');
+  const brandSel=document.getElementById('cstrBrand');
+  // met à jour la marque automatiquement d'après la machine sélectionnée
+  const v=getVeh(vehSel.value);
+  if(v){
+    const known=[...ENGINS,...MARQUES_ROUTE];
+    if(known.includes(v.brand)){ if(brandSel.value!==v.brand) brandSel.value=v.brand; }
+    else if(!brandSel.value) brandSel.value=brandSel.options[0]?brandSel.options[0].value:'';
+  }
+  const marque=brandSel.value;
+  if(!marque){ document.getElementById('cstrTable').innerHTML='<tr><td colspan="4" class="empty">Choisissez une marque pour afficher les gammes constructeur.</td></tr>'; return; }
+  const list=constructorGammes(marque);
+  document.getElementById('cstrTable').innerHTML=list.map((g,i)=>`
+    <tr>
+      <td><b>${g.name}</b></td>
+      <td><span class="badge ${g.periodType==='monthly'?'b-warn':'b-info'}">${cstrPerLabel(g)}</span></td>
+      <td><span class="muted">${g.ops.join(' · ')}</span></td>
+      <td class="no-print"><button class="btn btn-p btn-sm" onclick="addConstructor(${i})">＋ Ajouter à la machine</button></td>
+    </tr>`).join('');
+}
+function fillBrandSelect(){
+  const brands=[...ENGINS,...MARQUES_ROUTE];
+  const sel=document.getElementById('cstrBrand');
+  const cur=sel.value;
+  sel.innerHTML=brands.map(b=>`<option value="${b}">${b}</option>`).join('');
+  if(cur&&brands.includes(cur)) sel.value=cur;
+}
+function addConstructor(i){
+  const vid=document.getElementById('cstrVeh').value;
+  if(!vid||!getVeh(vid)){ alert("Ajoutez d'abord une machine dans l'onglet « Machines »."); return; }
+  const v=getVeh(vid), g=constructorGammes(document.getElementById('cstrBrand').value)[i];
+  DB.tasks.push({id:uid(),vehId:vid,name:g.name+' (constructeur)',periodType:g.periodType,interval:g.interval,
+    lastDate:today(),lastKm:g.periodType==='km'?(v.km||0):null,lastHours:g.periodType==='hours'?(v.hours||0):null,
+    duration:null,ops:[...g.ops]});
+  save(); renderAll(); toast('Gamme constructeur « '+g.name+' » ajoutée à '+v.plate+' ✔');
+}
+
+/* ============================ RÉGLAGES SOCIÉTÉ ============================ */
+function applySettings(){
+  const s=DB.settings||{};
+  if(s.acc) document.documentElement.style.setProperty('--acc',s.acc);
+  if(s.acc2) document.documentElement.style.setProperty('--acc2',s.acc2);
+  const img=document.getElementById('hdrLogo'), icon=document.getElementById('hdrIcon');
+  if(s.logo){ img.src=s.logo; img.hidden=false; icon.style.display='none'; }
+  else{ img.hidden=true; icon.style.display=''; }
+  const c=document.getElementById('hdrCompany');
+  if(s.name){ c.textContent='— '+s.name; c.hidden=false; document.title=s.name+' — Service Préventif S54'; }
+  else{ c.hidden=true; document.title='Service Préventif S54 — Parc Véhicules'; }
+}
+function saveSettings(){
+  DB.settings=DB.settings||{};
+  DB.settings.name=document.getElementById('setName').value.trim();
+  DB.settings.acc=document.getElementById('setColor1').value;
+  DB.settings.acc2=document.getElementById('setColor2').value;
+  save(); applySettings(); toast('Nom & couleurs enregistrés ✔');
+  return false;
+}
+function setLogo(input){
+  const f=input.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ DB.settings=DB.settings||{}; DB.settings.logo=r.result; save(); applySettings(); toast('Logo appliqué ✔'); };
+  r.readAsDataURL(f);
+}
+function removeLogo(){ DB.settings=DB.settings||{}; DB.settings.logo=null; document.getElementById('setLogoFile').value=''; save(); applySettings(); toast('Logo retiré'); }
+function resetSettings(){
+  DB.settings={}; save(); applySettings();
+  document.documentElement.style.setProperty('--acc','#1a6fb5');
+  document.documentElement.style.setProperty('--acc2','#0e4f80');
+  document.getElementById('setName').value='';
+  document.getElementById('setColor1').value='#1a6fb5';
+  document.getElementById('setColor2').value='#0e4f80';
+  document.getElementById('setLogoFile').value='';
+  toast('Réglages réinitialisés');
+}
+
+/* ============================ ÉDITION DU CONTENU D'UNE GAMME ============================ */
+let opsCtx=null;
+function openOps(taskId){
+  const t=DB.tasks.find(x=>x.id===taskId); if(!t) return;
+  opsCtx=taskId;
+  const v=getVeh(t.vehId);
+  document.getElementById('opsTitle').textContent='📝 Contenu : '+t.name+(v?' — '+v.plate:'');
+  document.getElementById('opsName').value=t.name;
+  document.getElementById('opsInterval').value=t.interval;
+  document.getElementById('opsUnit').textContent={km:'km',hours:'heures',monthly:'mois'}[t.periodType];
+  document.getElementById('opsList').value=(t.ops||[]).join('\n');
+  document.getElementById('opsPreventive').checked=t.preventive!==false;
+  document.getElementById('opsDialog').showModal();
+}
+function saveOps(e){
+  e.preventDefault();
+  const t=DB.tasks.find(x=>x.id===opsCtx); if(!t) return false;
+  const nm=document.getElementById('opsName').value.trim(); if(nm) t.name=nm;
+  const it=+document.getElementById('opsInterval').value; if(it>0) t.interval=it;
+  t.ops=document.getElementById('opsList').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  t.preventive=document.getElementById('opsPreventive').checked;
+  save(); document.getElementById('opsDialog').close(); renderAll(); toast('Contenu de la gamme mis à jour ✔');
+  return false;
+}
+
+/* ============================ ILLUSTRATIONS PAR ONGLET (theme chantier) ============================ */
+const STYLE='stroke="#33363d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const Y='#f7c531', Y2='#f9d976', WIN='#bfe0f7', DK='#34383f', WH='#565b63';
+const shadow=(cx,rx)=>`<ellipse cx="${cx}" cy="118" rx="${rx}" ry="7" fill="#000" opacity=".10"/>`;
+
+const ART={};
+
+/* 1. PELLE SUR CHENILLES */
+ART.pelle=`
+<svg viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg">${shadow(130,105)}<g ${STYLE}>
+<rect x="18" y="84" width="132" height="32" rx="16" fill="${DK}"/>
+<g stroke="none" fill="${WH}"><circle cx="44" cy="100" r="9"/><circle cx="70" cy="100" r="9"/><circle cx="96" cy="100" r="9"/><circle cx="122" cy="100" r="9"/><circle cx="138" cy="100" r="7"/></g>
+<rect x="42" y="38" width="82" height="50" rx="10" fill="${Y}"/>
+<rect x="90" y="26" width="54" height="48" rx="8" fill="${Y2}"/>
+<rect x="96" y="32" width="42" height="30" rx="4" fill="${WIN}" stroke-width="2"/>
+<path d="M114 46 L180 14 L192 34 L128 64 Z" fill="${Y}"/>
+<path d="M184 20 L214 72 L198 80 L170 32 Z" fill="${Y}"/>
+<path d="M206 66 L234 76 L222 100 L198 88 Z" fill="#e0a92e"/>
+</g></svg>`;
+
+/* 2. CHARGEUR SUR ROUES */
+ART.chargeur=`
+<svg viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg">${shadow(140,105)}<g ${STYLE}>
+<g stroke="none" fill="${DK}"><circle cx="62" cy="98" r="18"/><circle cx="106" cy="98" r="18"/><circle cx="164" cy="98" r="18"/><circle cx="208" cy="98" r="18"/></g>
+<g stroke="none" fill="${Y}"><circle cx="62" cy="98" r="7"/><circle cx="106" cy="98" r="7"/><circle cx="164" cy="98" r="7"/><circle cx="208" cy="98" r="7"/></g>
+<rect x="48" y="42" width="182" height="48" rx="12" fill="${Y}"/>
+<rect x="122" y="14" width="62" height="36" rx="6" fill="${Y2}"/>
+<rect x="128" y="20" width="50" height="24" rx="4" fill="${WIN}" stroke-width="2"/>
+<path d="M54 68 L20 44 L30 30 L64 54 Z" fill="${Y}"/>
+<path d="M8 34 Q0 30 4 22 L12 12 Q18 6 26 12 L40 30 Q46 38 38 44 L20 48 Q12 48 8 34 Z" fill="#e0a92e"/>
+</g></svg>`;
+
+/* 3. CAMION BENNE */
+ART.benne=`
+<svg viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg">${shadow(140,105)}<g ${STYLE}>
+<path d="M126 24 L232 32 L226 84 L120 80 Z" fill="${Y}"/>
+<g stroke-width="2"><line x1="150" y1="28" x2="146" y2="80"/><line x1="180" y1="30" x2="176" y2="82"/><line x1="208" y1="32" x2="204" y2="83"/></g>
+<rect x="50" y="44" width="66" height="42" rx="8" fill="${Y2}"/>
+<rect x="56" y="50" width="36" height="24" rx="4" fill="${WIN}" stroke-width="2"/>
+<rect x="36" y="86" width="206" height="12" fill="${DK}" stroke="none"/>
+<g stroke="none" fill="${DK}"><circle cx="72" cy="102" r="15"/><circle cx="152" cy="102" r="15"/><circle cx="212" cy="102" r="15"/></g>
+<g stroke="none" fill="${Y}"><circle cx="72" cy="102" r="6"/><circle cx="152" cy="102" r="6"/><circle cx="212" cy="102" r="6"/></g>
+</g></svg>`;
+
+/* 4. GRUE MOBILE */
+ART.grue=`
+<svg viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg">${shadow(140,105)}<g ${STYLE}>
+<rect x="30" y="84" width="212" height="16" fill="${DK}" stroke="none"/>
+<g stroke="none" fill="${DK}"><circle cx="62" cy="104" r="14"/><circle cx="112" cy="104" r="14"/><circle cx="172" cy="104" r="14"/><circle cx="222" cy="104" r="14"/></g>
+<g stroke="none" fill="${Y}"><circle cx="62" cy="104" r="5"/><circle cx="112" cy="104" r="5"/><circle cx="172" cy="104" r="5"/><circle cx="222" cy="104" r="5"/></g>
+<rect x="38" y="46" width="74" height="40" rx="8" fill="${Y}"/>
+<rect x="44" y="52" width="42" height="22" rx="4" fill="${WIN}" stroke-width="2"/>
+<rect x="182" y="58" width="52" height="28" rx="4" fill="${Y2}"/>
+<path d="M148 70 L246 12 L254 26 L160 84 Z" fill="${Y}"/>
+<g stroke-width="2"><line x1="176" y1="52" x2="196" y2="41"/><line x1="200" y1="38" x2="220" y2="27"/><line x1="224" y1="25" x2="240" y2="16"/></g>
+<line x1="246" y1="16" x2="236" y2="80" stroke-width="2"/>
+<rect x="226" y="80" width="20" height="14" rx="4" fill="${Y}"/>
+</g></svg>`;
+
+/* 5. TRATOPELLE */
+ART.tracto=`
+<svg viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg">${shadow(140,105)}<g ${STYLE}>
+<g stroke="none" fill="${DK}"><circle cx="72" cy="98" r="17"/><circle cx="112" cy="98" r="17"/><circle cx="162" cy="98" r="17"/><circle cx="202" cy="98" r="17"/></g>
+<g stroke="none" fill="${Y}"><circle cx="72" cy="98" r="6"/><circle cx="112" cy="98" r="6"/><circle cx="162" cy="98" r="6"/><circle cx="202" cy="98" r="6"/></g>
+<rect x="52" y="46" width="158" height="44" rx="10" fill="${Y}"/>
+<rect x="108" y="18" width="58" height="34" rx="6" fill="${Y2}"/>
+<rect x="114" y="24" width="46" height="22" rx="4" fill="${WIN}" stroke-width="2"/>
+<path d="M58 62 L20 42 L28 30 L66 50 Z" fill="${Y}"/>
+<path d="M6 34 L32 44 L18 62 Z" fill="#e0a92e"/>
+<path d="M204 62 L244 24 L254 34 L216 72 Z" fill="${Y}"/>
+<path d="M248 28 L234 66 L220 60 L236 24 Z" fill="${Y}"/>
+<path d="M216 62 L240 70 L228 92 L208 80 Z" fill="#e0a92e"/>
+</g></svg>`;
+
+/* 6. CAMION TOUPIE */
+ART.toupie=`
+<svg viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg">${shadow(140,105)}<g ${STYLE}>
+<rect x="36" y="84" width="200" height="12" fill="${DK}" stroke="none"/>
+<g stroke="none" fill="${DK}"><circle cx="70" cy="102" r="14"/><circle cx="128" cy="102" r="14"/><circle cx="200" cy="102" r="14"/></g>
+<g stroke="none" fill="${Y}"><circle cx="70" cy="102" r="5"/><circle cx="128" cy="102" r="5"/><circle cx="200" cy="102" r="5"/></g>
+<rect x="188" y="50" width="54" height="38" rx="8" fill="${Y}"/>
+<rect x="194" y="56" width="32" height="20" rx="4" fill="${WIN}" stroke-width="2"/>
+<g transform="rotate(-18 130 62)"><ellipse cx="130" cy="62" rx="64" ry="34" fill="${Y2}"/><path d="M74 62 Q130 44 186 62" fill="none" stroke-width="2"/><path d="M70 72 Q130 54 190 72" fill="none" stroke-width="2"/></g>
+<path d="M186 90 L226 108 L220 118 L182 100 Z" fill="${Y}"/>
+</g></svg>`;
+
+/* 7. CAMION ATELIER (nacelle) */
+ART.atelier=`
+<svg viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg">${shadow(140,105)}<g ${STYLE}>
+<rect x="56" y="80" width="150" height="12" fill="${DK}" stroke="none"/>
+<rect x="196" y="48" width="50" height="42" rx="8" fill="${Y}"/>
+<rect x="202" y="54" width="30" height="20" rx="4" fill="${WIN}" stroke-width="2"/>
+<path d="M84 80 L102 26 L116 30 L98 82 Z" fill="${Y}"/>
+<line x1="116" y1="32" x2="152" y2="52" stroke-width="2"/>
+<rect x="148" y="48" width="16" height="12" rx="3" fill="${Y}"/>
+<rect x="66" y="60" width="26" height="20" rx="3" fill="${Y2}"/>
+<g stroke="none" fill="${DK}"><circle cx="86" cy="102" r="13"/><circle cx="140" cy="102" r="13"/><circle cx="214" cy="102" r="13"/></g>
+<g stroke="none" fill="${Y}"><circle cx="86" cy="102" r="5"/><circle cx="140" cy="102" r="5"/><circle cx="214" cy="102" r="5"/></g>
+</g></svg>`;
+
+/* 8. COMPACTEUR */
+ART.compacteur=`
+<svg viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg">${shadow(140,105)}<g ${STYLE}>
+<circle cx="52" cy="88" r="28" fill="#8a94a1"/>
+<circle cx="52" cy="88" r="10" fill="#b8c0ca" stroke-width="2"/>
+<rect x="84" y="48" width="96" height="44" rx="10" fill="${Y}"/>
+<rect x="118" y="18" width="56" height="36" rx="6" fill="${Y2}"/>
+<rect x="124" y="24" width="44" height="24" rx="4" fill="${WIN}" stroke-width="2"/>
+<g stroke="none" fill="${DK}"><circle cx="182" cy="98" r="15"/><circle cx="212" cy="98" r="15"/></g>
+<g stroke="none" fill="${Y}"><circle cx="182" cy="98" r="5"/><circle cx="212" cy="98" r="5"/></g>
+<path d="M40 116 L64 116" stroke-width="4"/>
+</g></svg>`;
+
+/* 9. BULLDOZER */
+ART.dozer=`
+<svg viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg">${shadow(150,105)}<g ${STYLE}>
+<rect x="52" y="84" width="140" height="30" rx="15" fill="${DK}"/>
+<g stroke="none" fill="${WH}"><circle cx="76" cy="99" r="9"/><circle cx="102" cy="99" r="9"/><circle cx="128" cy="99" r="9"/><circle cx="154" cy="99" r="9"/><circle cx="170" cy="99" r="7"/></g>
+<rect x="62" y="46" width="122" height="42" rx="10" fill="${Y}"/>
+<rect x="112" y="20" width="56" height="30" rx="6" fill="${Y2}"/>
+<rect x="118" y="26" width="44" height="18" rx="4" fill="${WIN}" stroke-width="2"/>
+<path d="M14 50 L44 50 L44 106 L24 106 Q12 106 12 94 L12 60 Q12 50 14 50 Z" fill="#9aa3ad"/>
+<path d="M46 62 L62 76" stroke-width="4"/>
+<path d="M46 84 L62 92" stroke-width="4"/>
+</g></svg>`;
+
+/* 10. MINI-CHARGEUSE */
+ART.skid=`
+<svg viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg">${shadow(140,105)}<g ${STYLE}>
+<g stroke="none" fill="${DK}"><circle cx="92" cy="100" r="13"/><circle cx="118" cy="100" r="13"/><circle cx="164" cy="100" r="13"/><circle cx="190" cy="100" r="13"/></g>
+<g stroke="none" fill="${Y}"><circle cx="92" cy="100" r="5"/><circle cx="118" cy="100" r="5"/><circle cx="164" cy="100" r="5"/><circle cx="190" cy="100" r="5"/></g>
+<rect x="66" y="42" width="130" height="50" rx="12" fill="${Y}"/>
+<path d="M76 46 L136 46 L136 78 Q136 84 128 84 L84 84 Q76 84 76 76 Z" fill="${WIN}" stroke-width="2"/>
+<path d="M34 60 L72 60 L72 96 L52 96 Q34 96 34 78 Z" fill="#e0a92e"/>
+<path d="M72 66 L90 58" stroke-width="4"/>
+</g></svg>`;
+
+
+/* Association onglet -> engin */
+const TAB_ART_MAP={dashboard:'grue',vehicles:'pelle',daily:'chargeur',prevplan:'benne',prevexec:'tracto',fiche:'toupie',requests:'atelier',history:'compacteur',synth:'dozer',settings:'skid'};
+function renderTabArt(){ Object.keys(TAB_ART_MAP).forEach(k=>{ const el=document.getElementById('art-'+k); if(el) el.innerHTML=ART[TAB_ART_MAP[k]]||''; }); }
+
+/* ============================ EXPORT / IMPORT ============================ */
+function exportData(){
+  const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='sauvegarde-parc-'+today()+'.json';
+  a.click();
+  toast('Sauvegarde exportée ✔');
+}
+function importData(input){
+  const f=input.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ try{
+      const d=JSON.parse(r.result);
+      if(!d.vehicles) throw 0;
+      if(confirm('Remplacer les données actuelles par la sauvegarde ('+d.vehicles.length+' véhicules) ?')){
+        DB=withDefaults(d); save(); renderAll(); toast('Sauvegarde importée ✔');
+      }
+    }catch(e){ alert('Fichier invalide.'); }
+    input.value='';
+  };
+  r.readAsText(f);
+}
+
+/* ============================ HORLOGE EN DIRECT (en-tête) ============================ */
+const JOURS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function p2(n){ return String(n).padStart(2,'0'); }
+function updateClock(){
+  const d=new Date();
+  const el=document.getElementById('hdrClock');
+  if(el) el.innerHTML=JOURS[d.getDay()]+' '+p2(d.getDate())+' '+MOIS[d.getMonth()]+' '+d.getFullYear()
+    +'<br><b style="font-size:1.05rem">'+p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds())+'</b>';
+}
+setInterval(updateClock,1000);
+updateClock();
+
+/* ============================ INIT ============================ */
+document.getElementById('dailyDate').value=weekSunday();
+applySettings();
+renderTabArt();
+fillBrandSelect();
+document.getElementById('cstrVeh').addEventListener('change',renderConstructor);
+if(DB.settings){
+  document.getElementById('setName').value=DB.settings.name||'';
+  document.getElementById('setColor1').value=DB.settings.acc||'#1a6fb5';
+  document.getElementById('setColor2').value=DB.settings.acc2||'#0e4f80';
+}
+fillVehSelects();
+resetReqForm();
+resetFicheForm();
+if(document.getElementById('dailyVeh').value) renderDaily();
+renderAll();
+document.getElementById('dailyVeh').addEventListener('change',renderDaily);
+
+if(REMOTE){
+  fetch('api/me').then(r=>r.json()).then(d=>{ if(d&&d.user){ window.CURRENT_USER=d.user; const u=document.getElementById('hdrUser'); if(u){ u.textContent='👤 '+d.user; u.hidden=false; } const rb=document.getElementById('reqBy'); if(rb&&!rb.value) rb.value=d.user; } }).catch(()=>{});
+  const b=document.getElementById('netBadge');
+  b.textContent='🌐 Partagé (serveur)'; b.className='net-badge net-remote'; b.classList.add('net-remote'); b.classList.remove('net-local');
+  b.style.background='#e2f5ec'; b.style.color='#1e9e5a';
+  pullRemote(true);
+  setInterval(()=>pullRemote(false),15000);
+}
+</script>
+</body>
+</html>
